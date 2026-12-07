@@ -349,12 +349,6 @@ export const ResultPage: React.FC = () => {
         {/* Phase Header Bar */}
         <div className="mb-3 flex flex-col md:flex-row shrink-0 md:items-center justify-between gap-2.5 md:gap-4 border-b border-[#DEE6BD] pb-2.5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#DEE6BD] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#C5D09D]">
-                Phase 4: Download & Share
-              </span>
-              <span className="text-xs text-[#4B2E1F]/70 font-medium">Siap Dibagikan</span>
-            </div>
             <h1 className="text-base sm:text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
               Pop@Pic! Photo Strip Results
             </h1>

@@ -314,9 +314,6 @@ export const BoothPage: React.FC = () => {
         <div className="w-full mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#DEE6BD] pb-2.5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-md bg-[#DEE6BD] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#C5D09D]">
-                Phase 2: Take Photos
-              </span>
               <span className="text-xs text-[#4B2E1F]/70 font-medium">
                 {photos.length}/{frameCount} Photos Captured
               </span>

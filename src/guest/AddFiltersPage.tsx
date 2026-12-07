@@ -182,9 +182,6 @@ export const AddFiltersPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#F4B8A5] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#DE9784]">
-                  Phase 3: Add Filters
-                </span>
                 <span className="text-xs text-[#4B2E1F]/70 font-medium">
                   Active Filter: <strong className="text-[#4B2E1F]">{activeFilter.name}</strong>
                 </span>
