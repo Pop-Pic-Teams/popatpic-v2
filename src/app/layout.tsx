@@ -30,6 +30,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'Pop@Pic! Photobooth',
   description: 'Interactive digital photobooth web application with custom aesthetic frames, live webcam capture, photo filters, and instant QR sharing.',
+  icons: {
+    icon: [{ url: '/logo.svg', type: 'image/svg+xml' }],
+    shortcut: '/logo.svg',
+    apple: '/logo.svg',
+  },
   openGraph: {
     title: 'Pop@Pic! Photobooth',
     description: 'Interactive digital photobooth web application with custom aesthetic frames, live webcam capture, photo filters, and instant QR sharing.',
