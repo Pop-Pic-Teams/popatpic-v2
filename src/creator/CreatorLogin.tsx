@@ -205,13 +205,6 @@ export const CreatorLogin: React.FC = () => {
               <LogIn className="h-4 w-4" />
               <span>{isLoading ? 'Signing In...' : 'Sign In'}</span>
             </button>
-
-            {/* Quick Helper for Test */}
-            <div className="mt-4 pt-3 border-t border-[#DEE6BD] text-center">
-              <span className="text-[11px] text-[#4B2E1F]/70">
-                Demo Creator: <strong className="text-[#4B2E1F]">creator</strong> / <strong className="text-[#4B2E1F]">creator123</strong>
-              </span>
-            </div>
           </form>
         ) : (
           /* SIGN UP FORM */
