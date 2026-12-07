@@ -6,7 +6,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import confetti from 'canvas-confetti';
 import {
   Download,
-  Share2,
   Copy,
   Sparkles,
   ArrowLeft,
@@ -30,7 +29,6 @@ export const ResultPage: React.FC = () => {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(true);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
-  const [copiedImage, setCopiedImage] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // QR Code: URL publik Cloudinary agar foto bisa diunduh dari HP
@@ -196,30 +194,6 @@ export const ResultPage: React.FC = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
-
-  const handleCopyImage = async () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    try {
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        try {
-          await navigator.clipboard.write([
-            new ClipboardItem({
-              'image/png': blob,
-            }),
-          ]);
-          setCopiedImage(true);
-          setTimeout(() => setCopiedImage(false), 2500);
-        } catch {
-          alert('Your browser does not support direct image copying.');
-        }
-      }, 'image/png');
-    } catch {
-      // Fallback
-    }
   };
 
   const handleShare = async () => {
@@ -457,12 +431,12 @@ export const ResultPage: React.FC = () => {
               </button>
 
               <button
-                onClick={handleCopyImage}
+                onClick={handleShare}
                 disabled={!downloadUrl || isProcessing}
                 className="flex items-center justify-center gap-2 rounded-xl border border-[#DE9784] bg-[#F4B8A5] hover:bg-[#EAA996] py-3 px-4 text-xs sm:text-sm font-bold text-[#4B2E1F] transition-colors cursor-pointer shadow-2xs"
-                title="Copy image to clipboard"
+                title="Copy link to clipboard"
               >
-                {copiedImage ? (
+                {copiedLink ? (
                   <>
                     <Check className="h-4 w-4 text-[#4B2E1F]" />
                     <span>Copied!</span>
@@ -470,20 +444,9 @@ export const ResultPage: React.FC = () => {
                 ) : (
                   <>
                     <Copy className="h-4 w-4 text-[#4B2E1F]" />
-                    <span>Copy</span>
+                    <span>Copy Link</span>
                   </>
                 )}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-[#4B2E1F]/70 px-0.5">
-              <span>Resolusi Tinggi • Kualitas Cetak</span>
-              <button
-                onClick={handleShare}
-                className="inline-flex items-center gap-1 font-semibold text-[#4B2E1F] hover:text-[#3D2418] cursor-pointer"
-              >
-                <Share2 className="h-3.5 w-3.5" />
-                <span>{copiedLink ? 'Link Copied!' : 'Share Link'}</span>
               </button>
             </div>
 
