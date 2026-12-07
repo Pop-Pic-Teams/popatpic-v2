@@ -313,11 +313,6 @@ export const BoothPage: React.FC = () => {
         {/* Top Session Title Bar */}
         <div className="w-full mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#DEE6BD] pb-2.5">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-[#4B2E1F]/70 font-medium">
-                {photos.length}/{frameCount} Photos Captured
-              </span>
-            </div>
             <h1 className="text-base sm:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
               Live Photobooth Webcam
             </h1>

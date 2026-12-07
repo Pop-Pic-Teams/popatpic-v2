@@ -181,11 +181,6 @@ export const AddFiltersPage: React.FC = () => {
         <div className="mb-3 flex flex-col sm:flex-row flex-shrink-0 sm:items-center justify-between gap-2.5 border-b border-[#DEE6BD] pb-2.5">
           <div className="flex items-center gap-3">
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs text-[#4B2E1F]/70 font-medium">
-                  Active Filter: <strong className="text-[#4B2E1F]">{activeFilter.name}</strong>
-                </span>
-              </div>
               <h1 className="text-base sm:text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
                 Adjust Color Filters
               </h1>
