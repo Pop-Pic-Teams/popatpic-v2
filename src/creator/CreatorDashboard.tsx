@@ -453,7 +453,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FDFFEB] flex font-sans text-[#4B2E1F] relative">
+    <div className="min-h-screen overflow-x-hidden bg-[#FDFFEB] flex font-sans text-[#4B2E1F] relative">
       {/* CREATOR SIDEBAR - Responsive Drawer on Mobile, Collapsible on Desktop */}
       <CreatorSidebar
         currentView={currentView}
@@ -468,7 +468,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
       />
 
       {/* MAIN CREATOR CONTENT AREA */}
-      <main className="w-full flex-1 min-w-0 min-h-screen md:h-screen md:overflow-y-auto p-4 sm:p-6 md:p-8 lg:p-10 pt-18 md:pt-8 pb-24 md:pb-12">
+      <main className="w-full flex-1 min-w-0 min-h-screen lg:h-screen lg:overflow-y-auto p-3.5 sm:p-6 lg:p-8 xl:p-10 pt-18 lg:pt-8 pb-24 lg:pb-12">
         {notification && (
           <div
             className={`mb-6 flex items-center gap-2 rounded-xl p-4 text-xs font-semibold border shadow-xs animate-in fade-in ${
@@ -517,14 +517,14 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                       {selectedDetailFrame.status.replace('_', ' ')}
                     </span>
                   </div>
-                  <p className="text-xs text-[#4B2E1F]/70 mt-0.5">
-                    ID: <code className="text-[#4B2E1F] font-mono text-[11px] bg-[#DEE6BD]/30 px-1 py-0.5 rounded">{selectedDetailFrame.id}</code> • {selectedDetailFrame.count} Poses • {selectedDetailFrame.category}
+                  <p className="text-xs text-[#4B2E1F]/70 mt-0.5 break-all">
+                    ID: <code className="text-[#4B2E1F] font-mono text-[11px] bg-[#DEE6BD]/30 px-1 py-0.5 rounded break-all">{selectedDetailFrame.id}</code> • {selectedDetailFrame.count} Poses • {selectedDetailFrame.category}
                   </p>
                 </div>
               </div>
 
               {/* Actions */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {selectedDetailFrame.status === 'rejected' && (
                   <button
                     onClick={() => handleEditRejected(selectedDetailFrame)}
@@ -569,7 +569,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: Visual Canvas & Mockup Viewfinder */}
               <div className="lg:col-span-7 flex flex-col rounded-xl border border-[#DEE6BD] bg-white p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#DEE6BD]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#DEE6BD]">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="h-4 w-4 text-[#4B2E1F]" />
                     <span className="text-xs font-semibold text-[#4B2E1F]">
@@ -577,7 +577,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setShowSlotOverlays(!showSlotOverlays)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
@@ -603,7 +603,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                 </div>
 
                 {/* Stage Preview Container */}
-                <div className="relative aspect-4000/5900 w-full max-w-md mx-auto overflow-hidden rounded-xl bg-stone-900 border border-[#DEE6BD] p-2 flex items-center justify-center shadow-inner">
+                <div className="relative aspect-4000/5900 w-full max-w-[260px] sm:max-w-[340px] lg:max-w-md mx-auto overflow-hidden rounded-xl bg-stone-900 border border-[#DEE6BD] p-2 flex items-center justify-center shadow-inner">
                   {/* Mockup Underlay (Portraits behind frame cutouts) */}
                   {showMockupPhotos && selectedDetailFrame.slots && (
                     <div className="absolute inset-2 z-0">
@@ -685,29 +685,29 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                   </h3>
 
                   <div className="divide-y divide-[#DEE6BD] text-xs">
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Pose Layout</span>
-                      <span className="font-semibold text-[#4B2E1F]">{selectedDetailFrame.count} Poses</span>
+                      <span className="font-semibold text-[#4B2E1F] text-right">{selectedDetailFrame.count} Poses</span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Category / Style</span>
                       <span className="font-semibold text-[#4B2E1F] bg-[#FDFFEB] px-2 py-0.5 rounded border border-[#DEE6BD]">
                         {selectedDetailFrame.category}
                       </span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Canvas Dimensions</span>
-                      <span className="font-mono font-semibold text-[#4B2E1F]">4000 × 5900 px</span>
+                      <span className="font-mono font-semibold text-[#4B2E1F] text-right">4000 × 5900 px</span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Transparent Cutout Slots</span>
-                      <span className="font-semibold text-emerald-700">
+                      <span className="font-semibold text-emerald-700 text-right">
                         {selectedDetailFrame.slots?.length || selectedDetailFrame.count} Cutouts
                       </span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
-                      <span className="text-[#4B2E1F]/70">Submitted At</span>
-                      <span className="text-[#4B2E1F]">
+                    <div className="py-2.5 flex justify-between gap-3">
+                      <span className="text-[#4B2E1F]/70 shrink-0">Submitted At</span>
+                      <span className="text-[#4B2E1F] text-right">
                         {new Date(selectedDetailFrame.created_at).toLocaleString()}
                       </span>
                     </div>
@@ -749,10 +749,10 @@ const handleUnarchive = async (frame: FrameTemplate) => {
         {/* VIEW 1: CREATOR OVERVIEW & STATS                         */}
         {/* ========================================================= */}
         {currentView === 'overview' && !selectedDetailFrame && (
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-6 sm:space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
-                <h1 className="text-3xl font-serif font-normal text-[#4B2E1F]">
+                <h1 className="text-2xl sm:text-3xl font-serif font-normal text-[#4B2E1F]">
                   Studio Overview & <span className="italic text-[#4B2E1F]">Analytics</span>
                 </h1>
                 <p className="text-xs text-[#4B2E1F]/70 mt-1">
@@ -760,7 +760,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 self-start sm:self-auto">
                 <button
                   onClick={handleGoToUpload}
                   className="inline-flex items-center gap-2 rounded-lg bg-[#4B2E1F] hover:bg-[#3D2418] px-4 py-2 text-xs font-semibold text-[#FDFFEB] shadow-xs transition-colors cursor-pointer"
@@ -820,7 +820,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                 </div>
               </div> */}
 
-              <div className="rounded-xl border border-[#DEE6BD] bg-white p-4 shadow-xs">
+              <div className="col-span-2 sm:col-span-1 rounded-xl border border-[#DEE6BD] bg-white p-4 shadow-xs">
   <div className="flex items-center justify-between text-[#4B2E1F]/50 mb-1.5">
     <span className="text-[11px] font-semibold uppercase text-[#4B2E1F]/70">PHOTO STRIPS</span>
     <Sparkles className="h-4 w-4 text-[#F4B8A5]" />
@@ -846,125 +846,119 @@ const handleUnarchive = async (frame: FrameTemplate) => {
             </div>
 
             {/* Performance SVG Chart */}
-            <div className="rounded-xl border border-[#DEE6BD] bg-white p-5 md:p-6 shadow-xs flex flex-col justify-between">
+            <div className="rounded-xl border border-[#DEE6BD] bg-white p-4 sm:p-5 md:p-6 shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <BarChart3 className="h-4 w-4 text-[#4B2E1F]" />
-                      <h2 className="text-base font-serif font-normal text-[#4B2E1F]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <BarChart3 className="h-4 w-4 shrink-0 text-[#4B2E1F]" />
+                      <h2 className="text-sm sm:text-base font-serif font-normal text-[#4B2E1F]">
                         Weekly Guest Usages of Your Frames
                       </h2>
                     </div>
-                    <span className="text-[11px] text-[#4B2E1F]/70">
+                    <span className="text-[11px] text-[#4B2E1F]/70 shrink-0">
                       Total: <strong className="text-[#4B2E1F]">{totalCapturesEstimate} captures</strong>
                     </span>
                   </div>
-                  <p className="text-xs text-[#4B2E1F]/70 mb-6">
+                  <p className="text-xs text-[#4B2E1F]/70 mb-4 sm:mb-6">
                     Number of guest photobooth strips generated using your approved templates.
                   </p>
                 </div>
 
-                {/* SVG Visual Area Chart */}
-                <div className="relative w-full h-80 pt-2">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 500 200" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="creatorGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#4B2E1F" stopOpacity="0.25" />
-                        <stop offset="100%" stopColor="#F4B8A5" stopOpacity="0.0" />
-                      </linearGradient>
-                      <linearGradient id="creatorLine" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#4B2E1F" />
-                        <stop offset="100%" stopColor="#F4B8A5" />
-                      </linearGradient>
-                    </defs>
+                {/* Responsive Visual Area Chart (Non-distorted circular dots) */}
+                <div>
+                  <div className="relative w-full h-44 sm:h-56 lg:h-64">
+                    <svg className="w-full h-full block overflow-visible" viewBox="0 0 500 160" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="creatorGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#4B2E1F" stopOpacity="0.25" />
+                          <stop offset="100%" stopColor="#F4B8A5" stopOpacity="0.0" />
+                        </linearGradient>
+                        <linearGradient id="creatorLine" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#4B2E1F" />
+                          <stop offset="100%" stopColor="#F4B8A5" />
+                        </linearGradient>
+                      </defs>
 
-                    {/* Horizontal Gridlines */}
-                    {[20, 70, 120, 170].map((y) => (
-                      <line
-                        key={y}
-                        x1="0"
-                        y1={y}
-                        x2="500"
-                        y2={y}
-                        stroke="#DEE6BD"
-                        strokeDasharray="4 4"
-                        strokeWidth="1"
-                      />
-                    ))}
+                      {/* Horizontal Gridlines */}
+                      {[20, 62, 104, 145].map((y) => (
+                        <line
+                          key={y}
+                          x1="0"
+                          y1={y}
+                          x2="500"
+                          y2={y}
+                          stroke="#DEE6BD"
+                          strokeDasharray="4 4"
+                          strokeWidth="1"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      ))}
 
-                    {(() => {
-                      const points = creatorTrendData.map((d, i) => {
-                        const x = creatorTrendData.length > 1 ? (i / (creatorTrendData.length - 1)) * 500 : 0;
-                        const y = maxUses > 0 && d.uses > 0 ? 160 - (d.uses / maxUses) * 120 : 160;
-                        return `${x},${y}`;
-                      });
-                      
-                      // Tutup area bayangan persis di alas garis y = 160
-                      const dArea = `M 0,160 L ${points.join(' L ')} L 500,160 Z`;
-                      const dLine = `M ${points.join(' L ')}`;
+                      {(() => {
+                        const points = creatorTrendData.map((d, i) => {
+                          const x = creatorTrendData.length > 1 ? (i / (creatorTrendData.length - 1)) * 500 : 0;
+                          const y = maxUses > 0 ? 145 - (d.uses / maxUses) * 120 : 145;
+                          return `${x},${y}`;
+                        });
 
-                      return (
-                        <>
-                          <path d={dArea} fill="url(#creatorGrad)" />
-                          <path
-                            d={dLine}
-                            fill="none"
-                            stroke="url(#creatorLine)"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                          />
-                        </>
-                      );
-                    })()}
+                        const dArea = `M 0,145 L ${points.join(' L ')} L 500,145 Z`;
+                        const dLine = `M ${points.join(' L ')}`;
 
-                    {/* Points */}
+                        return (
+                          <>
+                            <path d={dArea} fill="url(#creatorGrad)" />
+                            <path
+                              d={dLine}
+                              fill="none"
+                              stroke="url(#creatorLine)"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </>
+                        );
+                      })()}
+                    </svg>
+
+                    {/* Circular HTML Point Markers (Always 1:1 round, never squished) */}
                     {creatorTrendData.map((d, i) => {
-                      const x = (i / (creatorTrendData.length - 1)) * 500;
-                      const y = 170 - (d.uses / maxUses) * 150;
+                      const xPercent = creatorTrendData.length > 1 ? (i / (creatorTrendData.length - 1)) * 100 : 0;
+                      const ySvg = maxUses > 0 ? 145 - (d.uses / maxUses) * 120 : 145;
+                      const yPercent = (ySvg / 160) * 100;
                       const isHovered = activeChartPoint === i;
+                      const tooltipPos =
+                        i === 0 ? 'left-0 translate-x-0' : i === creatorTrendData.length - 1 ? 'right-0 translate-x-0' : 'left-1/2 -translate-x-1/2';
 
                       return (
-                        <g key={i}>
-                          <circle
-                            cx={x}
-                            cy={y}
-                            r={isHovered ? 6 : 4}
-                            fill="#FDFFEB"
-                            stroke="#4B2E1F"
-                            strokeWidth={isHovered ? 3.5 : 2.5}
-                            className="cursor-pointer transition-all"
+                        <div
+                          key={i}
+                          style={{ left: `${xPercent}%`, top: `${yPercent}%` }}
+                          className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setActiveChartPoint(isHovered ? null : i)}
                             onMouseEnter={() => setActiveChartPoint(i)}
                             onMouseLeave={() => setActiveChartPoint(null)}
+                            aria-label={`${d.label}: ${d.uses} Strips`}
+                            className={`block rounded-full bg-[#FDFFEB] border-2 border-[#4B2E1F] transition-transform cursor-pointer shadow-2xs ${
+                              isHovered ? 'h-3.5 w-3.5 scale-110 ring-2 ring-[#F4B8A5]' : 'h-2.5 w-2.5 sm:h-3 sm:w-3'
+                            }`}
                           />
                           {isHovered && (
-                            <g>
-                              <rect
-                                x={Math.min(Math.max(x - 40, 10), 420)}
-                                y={y - 34}
-                                width="80"
-                                height="26"
-                                rx="5"
-                                fill="#4B2E1F"
-                              />
-                              <text
-                                x={Math.min(Math.max(x - 40, 10), 420) + 40}
-                                y={y - 18}
-                                textAnchor="middle"
-                                fill="#FDFFEB"
-                                fontSize="11"
-                                fontWeight="bold"
-                                fontFamily="sans-serif"
-                              >
-                                {d.uses} Strips
-                              </text>
-                            </g>
+                            <div
+                              className={`absolute bottom-full mb-2 ${tooltipPos} whitespace-nowrap rounded-md bg-[#4B2E1F] px-2.5 py-1 text-[11px] font-bold text-[#FDFFEB] shadow-md pointer-events-none z-20`}
+                            >
+                              {d.uses} Strips
+                            </div>
                           )}
-                        </g>
+                        </div>
                       );
                     })}
-                  </svg>
+                  </div>
 
-                  <div className="flex justify-between text-[11px] text-stone-400 mt-2 px-1">
+                  <div className="flex justify-between text-[11px] text-[#4B2E1F]/65 mt-2.5 px-0.5">
                     {creatorTrendData.map((d, i) => (
                       <span key={i} className="font-medium">
                         {d.label}
@@ -1030,15 +1024,15 @@ const handleUnarchive = async (frame: FrameTemplate) => {
               </div>
 
               {/* Search & Style Filter */}
-              <div className="flex items-center gap-2">
-                <div className="relative">
+              <div className="flex items-center gap-2 w-full md:w-auto">
+                <div className="relative flex-1 sm:flex-none">
                   <Search className="h-3.5 w-3.5 text-[#4B2E1F]/50 absolute left-2.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search frames..."
-                    className="pl-8 pr-3 py-1.5 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] text-xs text-[#4B2E1F] focus:border-[#4B2E1F] focus:outline-none w-40 sm:w-48 placeholder:text-[#4B2E1F]/50"
+                    className="pl-8 pr-3 py-1.5 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] text-xs text-[#4B2E1F] focus:border-[#4B2E1F] focus:outline-none w-full sm:w-48 placeholder:text-[#4B2E1F]/50"
                   />
                 </div>
 
@@ -1086,8 +1080,88 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                 )}
               </div>
             ) : displayMode === 'table' ? (
-              /* TABLE VIEW with Sticky Right Action Column */
-              <div className="rounded-xl border border-[#DEE6BD] bg-white shadow-xs overflow-hidden">
+              <>
+              {/* Mobile Compact Cards when Table mode active (md:hidden) */}
+              <div className="md:hidden space-y-2.5">
+                {filteredFrames.map((frame) => (
+                  <div
+                    key={frame.id}
+                    className="rounded-xl border border-[#DEE6BD] bg-white p-3 shadow-xs flex items-center gap-3"
+                  >
+                    <button
+                      onClick={() => setSelectedDetailFrame(frame)}
+                      className="h-14 w-10 shrink-0 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] p-0.5 cursor-pointer"
+                    >
+                      <img src={frame.image} alt={frame.name} className="h-full w-full object-contain" />
+                    </button>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <button
+                          onClick={() => setSelectedDetailFrame(frame)}
+                          className="text-xs font-bold text-[#4B2E1F] truncate text-left cursor-pointer"
+                        >
+                          {frame.name}
+                        </button>
+                        <span
+                          className={`shrink-0 text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                            frame.status === 'approved'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : frame.status === 'pending_review'
+                              ? 'bg-amber-100 text-amber-800'
+                              : frame.status === 'rejected'
+                              ? 'bg-red-100 text-red-800'
+                              : 'bg-[#DEE6BD]/50 text-[#4B2E1F]'
+                          }`}
+                        >
+                          {frame.status === 'pending_review' ? 'Review' : frame.status}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#4B2E1F]/70 mt-0.5">
+                        {frame.category} • {frame.count} Poses
+                      </div>
+                      <div className="mt-2 flex items-center gap-1.5">
+                        <button
+                          onClick={() => setSelectedDetailFrame(frame)}
+                          className="inline-flex items-center gap-1 rounded-md border border-[#DEE6BD] bg-[#FDFFEB] text-[#4B2E1F] px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                        >
+                          <Eye className="h-3 w-3" />
+                          <span>Inspect</span>
+                        </button>
+                        {frame.status === 'rejected' && (
+                          <button
+                            onClick={() => handleEditRejected(frame)}
+                            className="inline-flex items-center gap-1 rounded-md bg-amber-600 text-white px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                          >
+                            <Edit3 className="h-3 w-3" />
+                            <span>Revise</span>
+                          </button>
+                        )}
+                        {frame.status === 'approved' && (
+                          <button
+                            onClick={() => handleArchive(frame)}
+                            className="inline-flex items-center gap-1 rounded-md border border-[#DEE6BD] bg-[#FDFFEB] text-[#4B2E1F] px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                          >
+                            <Archive className="h-3 w-3" />
+                            <span>Archive</span>
+                          </button>
+                        )}
+                        {frame.status === 'archived' && (
+                          <button
+                            onClick={() => handleUnarchive(frame)}
+                            className="inline-flex items-center gap-1 rounded-md bg-emerald-600 text-white px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                          >
+                            <Archive className="h-3 w-3 rotate-180" />
+                            <span>Restore</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* TABLE VIEW with Sticky Right Action Column (hidden md:block) */}
+              <div className="hidden md:block rounded-xl border border-[#DEE6BD] bg-white shadow-xs overflow-hidden">
                 <div className="overflow-x-auto relative">
                   <table className="w-full text-left text-xs border-collapse min-w-162.5">
                     <thead className="bg-[#FDFFEB] text-[#4B2E1F]/70 uppercase tracking-wider border-b border-[#DEE6BD]">
@@ -1242,37 +1316,38 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                   </table>
                 </div>
               </div>
+              </>
             ) : (
-              /* GRID VIEW */
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              /* GRID VIEW - Compact on Mobile & Tablet */
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                 {filteredFrames.map((frame) => (
                   <div
                     key={frame.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#DEE6BD] bg-white p-4 transition-all hover:border-[#4B2E1F] hover:shadow-md"
+                    className="flex flex-col justify-between rounded-xl border border-[#DEE6BD] bg-white p-2.5 sm:p-4 transition-all hover:border-[#4B2E1F] hover:shadow-md"
                   >
                     <div>
                       {/* Frame image preview */}
                       <button
                         onClick={() => setSelectedDetailFrame(frame)}
-                        className="relative aspect-3/4 w-full overflow-hidden rounded-lg bg-[#FDFFEB] border border-[#DEE6BD] p-2 flex items-center justify-center mb-3 cursor-pointer group/img flex"
+                        className="relative aspect-3/4 max-h-[180px] sm:max-h-[260px] lg:max-h-none w-full overflow-hidden rounded-lg bg-[#FDFFEB] border border-[#DEE6BD] p-1.5 sm:p-2 flex items-center justify-center mb-2 sm:mb-3 cursor-pointer group/img"
                       >
                         <img
                           src={frame.image}
                           alt={frame.name}
                           className="h-full w-full object-contain group-hover/img:scale-105 transition-transform"
                         />
-                        <span className="absolute top-2 right-2 rounded bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-[#4B2E1F] border border-[#DEE6BD]">
+                        <span className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 rounded bg-white/95 px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-[#4B2E1F] border border-[#DEE6BD]">
                           {frame.count} Poses
                         </span>
                       </button>
 
-                      <div className="flex items-center justify-between mb-1">
-                        <h3 className="font-semibold text-[#4B2E1F] truncate">{frame.name}</h3>
-                        <span className="text-[10px] font-medium text-[#4B2E1F] bg-[#FDFFEB] px-2 py-0.5 rounded border border-[#DEE6BD]">
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <h3 className="text-xs sm:text-sm font-semibold text-[#4B2E1F] truncate">{frame.name}</h3>
+                        <span className="shrink-0 text-[9px] sm:text-[10px] font-medium text-[#4B2E1F] bg-[#FDFFEB] px-1.5 sm:px-2 py-0.5 rounded border border-[#DEE6BD]">
                           {frame.category}
                         </span>
                       </div>
-                      <p className="text-xs text-[#4B2E1F]/70 line-clamp-2 leading-relaxed">{frame.desc}</p>
+                      <p className="text-[11px] sm:text-xs text-[#4B2E1F]/70 line-clamp-1 sm:line-clamp-2 leading-relaxed">{frame.desc}</p>
 
                       {frame.rejection_reason && (
                         <div className="mt-2.5 rounded-lg bg-red-50 p-2.5 border border-red-200 text-[11px] text-red-800">
@@ -1385,7 +1460,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-semibold text-[#4B2E1F] mb-1">
                       Pose Format *
@@ -1517,7 +1592,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
                 {[
                   { poses: 1, name: 'Solo Portrait', desc: 'Single centered full frame' },
                   { poses: 2, name: 'Duo Cut Strip', desc: 'Dual vertical couple layout' },
@@ -1590,7 +1665,7 @@ const handleUnarchive = async (frame: FrameTemplate) => {
       {/* Floating Button to Guest Home (Melayang di Kanan Bawah) */}
       <button
         onClick={() => navigate('/')}
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#4B2E1F] hover:bg-[#3D2418] text-[#FDFFEB] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold shadow-xl border-2 border-[#DEE6BD] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-[#4B2E1F] hover:bg-[#3D2418] text-[#FDFFEB] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold shadow-xl border-2 border-[#DEE6BD] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
         title="Return to Guest Home"
       >
         <Home className="h-4 w-4 text-[#F4B8A5] group-hover:rotate-12 transition-transform" />

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useNavigate, useLocation } from '../utils/navigation';
-import { LogIn, LogOut, Palette, Shield, ChevronDown } from 'lucide-react';
+import { LogIn, LogOut, Palette, Shield, ChevronDown, Menu, X, Home, Sparkles, Info } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const Navbar: React.FC = () => {
@@ -11,6 +11,7 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
   const { currentUser, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
 const [currentHash, setCurrentHash] = useState('');
 
@@ -64,28 +65,53 @@ const [currentHash, setCurrentHash] = useState('');
   const isAbout = location.pathname === '/' && currentHash === '#about';
   const isHome = location.pathname === '/' && !isAbout;
 
+  const handleGoHome = () => {
+    setCurrentHash('');
+    setMobileMenuOpen(false);
+    if (window.location.hash) window.history.pushState(null, '', '/');
+    navigate('/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleGoFrames = () => {
+    setCurrentHash('');
+    setMobileMenuOpen(false);
+    navigate('/frames');
+  };
+
+  const handleGoAbout = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setCurrentHash('#about');
+    setMobileMenuOpen(false);
+
+    if (location.pathname !== '/') {
+      navigate('/#about');
+    } else {
+      window.history.pushState(null, '', '/#about');
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        aboutEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   return (
     <header className="fixed top-0 z-50 w-full border-b border-[#3D2418] bg-[#4B2E1F] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Brand */}
         <button
-          onClick={() => navigate('/')}
+          onClick={handleGoHome}
           className="flex items-center text-left group cursor-pointer"
         >
-          <div className="text-2xl font-['Instrument_Serif',serif] font-normal tracking-tight text-[#FDFFEB]" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
+          <div className="text-xl sm:text-2xl font-['Instrument_Serif',serif] font-normal tracking-tight text-[#FDFFEB]" style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}>
             Pop<span className="text-[#F4B8A5]">@</span><span className="text-[#FDFFEB] italic">Pic!</span>
           </div>
         </button>
 
-        {/* Public Desktop Nav Links (For Guest) */}
+        {/* Public Desktop/Tablet Nav Links */}
         <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-[#FDFFEB]/80">
           <button
-            onClick={() => {
-              setCurrentHash('');
-              if (window.location.hash) window.history.pushState(null, '', '/');
-              navigate('/');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            onClick={handleGoHome}
             className={`transition-colors hover:text-[#FDFFEB] cursor-pointer ${
               isHome ? 'text-[#FDFFEB] font-bold border-b-2 border-[#FDFFEB] pb-0.5' : 'text-[#FDFFEB]/80'
             }`}
@@ -94,10 +120,7 @@ const [currentHash, setCurrentHash] = useState('');
           </button>
 
           <button
-            onClick={() => {
-              setCurrentHash('');
-              navigate('/frames');
-            }}
+            onClick={handleGoFrames}
             className={`transition-colors hover:text-[#FDFFEB] cursor-pointer ${
               location.pathname === '/frames' || location.pathname === '/browse-frames'
                 ? 'text-[#FDFFEB] font-bold border-b-2 border-[#FDFFEB] pb-0.5'
@@ -109,20 +132,7 @@ const [currentHash, setCurrentHash] = useState('');
 
           <Link
             href="/#about"
-            onClick={(e) => {
-              e.preventDefault();
-              setCurrentHash('#about');
-
-              if (location.pathname !== '/') {
-                navigate('/#about');
-              } else {
-                window.history.pushState(null, '', '/#about');
-                const aboutEl = document.getElementById('about');
-                if (aboutEl) {
-                  aboutEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-              }
-            }}
+            onClick={handleGoAbout}
             className={`transition-colors hover:text-[#FDFFEB] cursor-pointer ${
               isAbout
                 ? 'text-[#FDFFEB] font-bold border-b-2 border-[#FDFFEB] pb-0.5'
@@ -163,19 +173,19 @@ const [currentHash, setCurrentHash] = useState('');
         </nav>
 
         {/* Header Right Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           {currentUser ? (
             <div className="relative">
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2 rounded-lg border border-[#FDFFEB]/30 bg-[#3D2418] px-3 py-1.5 text-xs font-semibold text-[#FDFFEB] hover:bg-[#2C1910] transition-colors shadow-xs cursor-pointer"
+                className="flex items-center gap-1.5 sm:gap-2 rounded-lg border border-[#FDFFEB]/30 bg-[#3D2418] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#FDFFEB] hover:bg-[#2C1910] transition-colors shadow-xs cursor-pointer"
               >
                 <div
                   className="flex h-5 w-5 items-center justify-center rounded text-[#4B2E1F] bg-[#DEE6BD] text-[10px] font-bold"
                 >
                   {currentUser.role === 'Admin' ? 'A' : 'C'}
                 </div>
-                <span className="max-w-[90px] truncate text-[#FDFFEB]">{currentUser.name}</span>
+                <span className="max-w-[75px] sm:max-w-[90px] truncate text-[#FDFFEB]">{currentUser.name}</span>
                 <ChevronDown className="h-3 w-3 text-[#FDFFEB]/70" />
               </button>
 
@@ -235,14 +245,104 @@ const [currentHash, setCurrentHash] = useState('');
           ) : (
             <button
               onClick={() => navigate('/login')}
-              className="flex items-center gap-1.5 rounded-lg border border-[#FDFFEB]/30 bg-[#3D2418] px-3.5 py-1.5 text-xs font-semibold text-[#FDFFEB] hover:bg-[#2C1910] transition-colors shadow-xs cursor-pointer"
+              className="hidden sm:flex items-center gap-1.5 rounded-lg border border-[#FDFFEB]/30 bg-[#3D2418] px-3.5 py-1.5 text-xs font-semibold text-[#FDFFEB] hover:bg-[#2C1910] transition-colors shadow-xs cursor-pointer"
             >
               <LogIn className="h-3.5 w-3.5 text-[#FDFFEB]" />
               <span>Sign In</span>
             </button>
           )}
+
+          {/* Mobile Burger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FDFFEB]/30 bg-[#3D2418] text-[#FDFFEB] hover:bg-[#2C1910] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Burger Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-[#3D2418] bg-[#4B2E1F] px-4 py-3 space-y-1.5 shadow-lg">
+          <button
+            onClick={handleGoHome}
+            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              isHome ? 'bg-[#FDFFEB] text-[#4B2E1F]' : 'text-[#FDFFEB]/85 hover:bg-[#3D2418]'
+            }`}
+          >
+            <Home className="h-4 w-4" />
+            <span>Home</span>
+          </button>
+
+          <button
+            onClick={handleGoFrames}
+            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              location.pathname === '/frames' || location.pathname === '/browse-frames'
+                ? 'bg-[#FDFFEB] text-[#4B2E1F]'
+                : 'text-[#FDFFEB]/85 hover:bg-[#3D2418]'
+            }`}
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>Frames</span>
+          </button>
+
+          <Link
+            href="/#about"
+            onClick={handleGoAbout}
+            className={`w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              isAbout ? 'bg-[#FDFFEB] text-[#4B2E1F]' : 'text-[#FDFFEB]/85 hover:bg-[#3D2418]'
+            }`}
+          >
+            <Info className="h-4 w-4" />
+            <span>About</span>
+          </Link>
+
+          {currentUser?.role === 'Creator' && (
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigate('/creator-dashboard');
+              }}
+              className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#FDFFEB]/85 hover:bg-[#3D2418] transition-colors cursor-pointer"
+            >
+              <Palette className="h-4 w-4 text-[#F4B8A5]" />
+              <span>Creator Studio</span>
+            </button>
+          )}
+
+          {currentUser?.role === 'Admin' && (
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                navigate('/admin-dashboard');
+              }}
+              className="w-full flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#FDFFEB]/85 hover:bg-[#3D2418] transition-colors cursor-pointer"
+            >
+              <Shield className="h-4 w-4 text-[#F4B8A5]" />
+              <span>Admin Console</span>
+            </button>
+          )}
+
+          {!currentUser && (
+            <div className="pt-1.5 border-t border-[#3D2418]">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  navigate('/login');
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-lg bg-[#F4B8A5] text-[#4B2E1F] px-3 py-2 text-xs font-bold hover:bg-[#EAA996] transition-colors cursor-pointer"
+              >
+                <LogIn className="h-4 w-4" />
+                <span>Sign In</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 };

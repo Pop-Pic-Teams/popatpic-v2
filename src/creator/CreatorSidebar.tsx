@@ -70,9 +70,9 @@ export const CreatorSidebar: React.FC<CreatorSidebarProps> = ({
   return (
     <>
       {/* ========================================================= */}
-      {/* MOBILE TOP BAR (md:hidden) - Sidebar TIDAK di samping     */}
+      {/* MOBILE & TABLET TOP BAR (lg:hidden) - Burger Sidebar      */}
       {/* ========================================================= */}
-      <header className="md:hidden fixed top-0 left-0 right-0 h-14 bg-[#4B2E1F] text-[#FDFFEB] z-40 border-b border-[#3D2418] flex items-center justify-between px-4 shadow-md">
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-[#4B2E1F] text-[#FDFFEB] z-40 border-b border-[#3D2418] flex items-center justify-between px-4 sm:px-6 shadow-md">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3D2418] text-[#F4B8A5] border border-[#DEE6BD]/20">
             <Palette className="h-4 w-4" />
@@ -98,10 +98,10 @@ export const CreatorSidebar: React.FC<CreatorSidebarProps> = ({
       </header>
 
       {/* ========================================================= */}
-      {/* MOBILE DRAWER MODAL (md:hidden)                          */}
+      {/* MOBILE & TABLET DRAWER MODAL (lg:hidden)                  */}
       {/* ========================================================= */}
       {isMobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
@@ -199,10 +199,10 @@ export const CreatorSidebar: React.FC<CreatorSidebarProps> = ({
       )}
 
       {/* ========================================================= */}
-      {/* DESKTOP SIDEBAR (hidden md:flex) - Coklat Tua Sesuai Guest */}
+      {/* DESKTOP SIDEBAR (hidden lg:flex) - Coklat Tua Sesuai Guest */}
       {/* ========================================================= */}
       <aside
-        className={`hidden md:flex flex-col justify-between h-screen sticky top-0 bg-[#4B2E1F] text-[#FDFFEB] border-r border-[#3D2418] font-sans z-30 shrink-0 transition-all duration-300 ease-in-out ${
+        className={`hidden lg:flex flex-col justify-between h-screen sticky top-0 bg-[#4B2E1F] text-[#FDFFEB] border-r border-[#3D2418] font-sans z-30 shrink-0 transition-all duration-300 ease-in-out ${
           isCollapsed ? 'w-20' : 'w-64'
         }`}
       >

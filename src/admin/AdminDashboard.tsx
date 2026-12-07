@@ -367,7 +367,7 @@ export const AdminDashboard: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFFEB] flex font-sans text-[#4B2E1F] relative">
+    <div className="min-h-screen overflow-x-hidden bg-[#FDFFEB] flex font-sans text-[#4B2E1F] relative">
       {/* SIDEBAR NAVIGATION - Collapsible on Desktop & Drawer on Mobile */}
       <AdminSidebar
         currentView={currentView}
@@ -381,7 +381,7 @@ export const AdminDashboard: React.FC = () => {
       />
 
       {/* MAIN ADMIN CONTENT AREA */}
-      <main className="w-full flex-1 min-w-0 min-h-screen md:h-screen md:overflow-y-auto p-4 sm:p-6 md:p-8 lg:p-10 pt-18 md:pt-8 pb-24 md:pb-12">
+      <main className="w-full flex-1 min-w-0 min-h-screen lg:h-screen lg:overflow-y-auto p-3.5 sm:p-6 lg:p-8 xl:p-10 pt-18 lg:pt-8 pb-24 lg:pb-12">
         {notification && (
           <div className="mb-6 flex items-center gap-2 rounded-xl bg-emerald-50 p-4 text-xs font-semibold text-emerald-800 border border-emerald-300 shadow-xs animate-in fade-in">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
@@ -424,14 +424,14 @@ export const AdminDashboard: React.FC = () => {
                       {selectedDetailFrame.status.replace('_', ' ')}
                     </span>
                   </div>
-                  <p className="text-xs text-[#4B2E1F]/70 mt-0.5">
-                    ID: <code className="text-[#4B2E1F] font-mono text-[11px] bg-[#DEE6BD]/30 px-1 py-0.5 rounded">{selectedDetailFrame.id}</code> • Submitted by {selectedDetailFrame.author}
+                  <p className="text-xs text-[#4B2E1F]/70 mt-0.5 break-all">
+                    ID: <code className="text-[#4B2E1F] font-mono text-[11px] bg-[#DEE6BD]/30 px-1 py-0.5 rounded break-all">{selectedDetailFrame.id}</code> • Submitted by {selectedDetailFrame.author}
                   </p>
                 </div>
               </div>
 
               {/* Moderation Action Buttons Header */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {selectedDetailFrame.status === 'pending_review' && (
                   <>
                     <button
@@ -509,7 +509,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: Visual Canvas & Mockup Viewfinder */}
               <div className="lg:col-span-7 flex flex-col rounded-xl border border-[#DEE6BD] bg-white p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#DEE6BD]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#DEE6BD]">
                   <div className="flex items-center gap-2">
                     <ImageIcon className="h-4 w-4 text-[#4B2E1F]" />
                     <span className="text-xs font-semibold text-[#4B2E1F]">
@@ -517,7 +517,7 @@ export const AdminDashboard: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => setShowSlotOverlays(!showSlotOverlays)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
@@ -543,7 +543,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
 
                 {/* Stage Preview Container */}
-                <div className="relative aspect-[4000/5900] w-full max-w-md mx-auto overflow-hidden rounded-xl bg-stone-900 border border-[#DEE6BD] p-2 flex items-center justify-center shadow-inner">
+                <div className="relative aspect-[4000/5900] w-full max-w-[260px] sm:max-w-[340px] lg:max-w-md mx-auto overflow-hidden rounded-xl bg-stone-900 border border-[#DEE6BD] p-2 flex items-center justify-center shadow-inner">
                   {/* Mockup Underlay (Portraits behind frame cutouts) */}
                   {showMockupPhotos && selectedDetailFrame.slots && (
                     <div className="absolute inset-2 z-0">
@@ -626,33 +626,33 @@ export const AdminDashboard: React.FC = () => {
                   </h3>
 
                   <div className="divide-y divide-[#DEE6BD] text-xs">
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Pose Layout</span>
-                      <span className="font-semibold text-[#4B2E1F]">{selectedDetailFrame.count} Poses</span>
+                      <span className="font-semibold text-[#4B2E1F] text-right">{selectedDetailFrame.count} Poses</span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Category / Style</span>
                       <span className="font-semibold text-[#4B2E1F] bg-[#FDFFEB] px-2 py-0.5 rounded border border-[#DEE6BD]">
                         {selectedDetailFrame.category}
                       </span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Canvas Dimensions</span>
-                      <span className="font-mono font-semibold text-[#4B2E1F]">4000 × 5900 px</span>
+                      <span className="font-mono font-semibold text-[#4B2E1F] text-right">4000 × 5900 px</span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Aspect Ratio</span>
-                      <span className="font-mono text-[#4B2E1F]">4:5.9 (High-Res Strip)</span>
+                      <span className="font-mono text-[#4B2E1F] text-right">4:5.9 (High-Res Strip)</span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
+                    <div className="py-2.5 flex justify-between gap-3">
                       <span className="text-[#4B2E1F]/70">Transparent Cutout Slots</span>
-                      <span className="font-semibold text-emerald-700">
+                      <span className="font-semibold text-emerald-700 text-right">
                         {selectedDetailFrame.slots?.length || selectedDetailFrame.count} Verified Slots
                       </span>
                     </div>
-                    <div className="py-2.5 flex justify-between">
-                      <span className="text-[#4B2E1F]/70">Submitted At</span>
-                      <span className="text-[#4B2E1F]">
+                    <div className="py-2.5 flex justify-between gap-3">
+                      <span className="text-[#4B2E1F]/70 shrink-0">Submitted At</span>
+                      <span className="text-[#4B2E1F] text-right">
                         {new Date(selectedDetailFrame.created_at).toLocaleString()}
                       </span>
                     </div>
@@ -730,10 +730,10 @@ export const AdminDashboard: React.FC = () => {
         {/* VIEW 1: OVERVIEW & ANALYTICS WITH RICH CHARTS (Req 4)     */}
         {/* ========================================================= */}
         {currentView === 'overview' && (
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-6 sm:space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
               <div>
-                <h1 className="text-3xl font-serif font-normal text-[#4B2E1F]">
+                <h1 className="text-2xl sm:text-3xl font-serif font-normal text-[#4B2E1F]">
                   Admin Overview & <span className="italic text-[#4B2E1F]">Analytics</span>
                 </h1>
                 <p className="text-xs text-[#4B2E1F]/70 mt-1">
@@ -742,7 +742,7 @@ export const AdminDashboard: React.FC = () => {
               </div>
 
               {/* Time Range Filter Selector */}
-              <div className="flex items-center gap-1.5 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] p-1 shadow-2xs">
+              <div className="self-start sm:self-auto w-fit flex items-center gap-1.5 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] p-1 shadow-2xs">
                 {(['7d', '30d'] as const).map((range) => (
                   <button
                     key={range}
@@ -801,7 +801,7 @@ export const AdminDashboard: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#DEE6BD] bg-white p-4 shadow-xs">
+              <div className="col-span-2 sm:col-span-1 rounded-xl border border-[#DEE6BD] bg-white p-4 shadow-xs">
                 <div className="flex items-center justify-between text-[#4B2E1F]/50 mb-1.5">
                   <span className="text-[11px] font-semibold uppercase text-[#4B2E1F]/70">Photo Sessions</span>
                   <Sparkles className="h-4 w-4 text-[#F4B8A5]" />
@@ -827,126 +827,121 @@ export const AdminDashboard: React.FC = () => {
 
             {/* CHARTS ROW (Requirement 4) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Chart 1: Interactive Sessions & Captures SVG Chart (8 Cols) */}
-              <div className="lg:col-span-8 rounded-xl border border-[#DEE6BD] bg-white p-5 md:p-6 shadow-xs flex flex-col justify-between">
+              {/* Chart 1: Interactive Sessions & Captures Chart (8 Cols) */}
+              <div className="lg:col-span-8 rounded-xl border border-[#DEE6BD] bg-white p-4 sm:p-5 md:p-6 shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <BarChart3 className="h-4 w-4 text-[#4B2E1F]" />
-                      <h2 className="text-base font-serif font-normal text-[#4B2E1F]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <BarChart3 className="h-4 w-4 shrink-0 text-[#4B2E1F]" />
+                      <h2 className="text-sm sm:text-base font-serif font-normal text-[#4B2E1F]">
                         Photobooth Sessions & Photo Strip Velocity
                       </h2>
                     </div>
-                    <span className="text-[11px] text-[#4B2E1F]/70">
-    Total: <strong className="text-[#4B2E1F]">{totalPhotos} captures</strong>
-  </span>
+                    <span className="text-[11px] text-[#4B2E1F]/70 shrink-0">
+                      Total: <strong className="text-[#4B2E1F]">{totalPhotos} captures</strong>
+                    </span>
                   </div>
-                  <p className="text-xs text-[#4B2E1F]/70 mb-6">
+                  <p className="text-xs text-[#4B2E1F]/70 mb-4 sm:mb-6">
                     Real-time guest traffic trends across live webcam captures and high-res downloads.
                   </p>
                 </div>
 
-                {/* SVG Visual Area Chart */}
-                <div className="relative w-full h-56 pt-2">
-                  <svg className="w-full h-full overflow-visible" viewBox="0 0 500 180" preserveAspectRatio="none">
-                    <defs>
-                      <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#4B2E1F" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#F4B8A5" stopOpacity="0.0" />
-                      </linearGradient>
-                      <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#4B2E1F" />
-                        <stop offset="100%" stopColor="#F4B8A5" />
-                      </linearGradient>
-                    </defs>
+                {/* Responsive Visual Area Chart (Non-distorted circular dots) */}
+                <div>
+                  <div className="relative w-full h-40 sm:h-52">
+                    <svg className="w-full h-full block overflow-visible" viewBox="0 0 500 160" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#4B2E1F" stopOpacity="0.28" />
+                          <stop offset="100%" stopColor="#F4B8A5" stopOpacity="0.0" />
+                        </linearGradient>
+                        <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#4B2E1F" />
+                          <stop offset="100%" stopColor="#F4B8A5" />
+                        </linearGradient>
+                      </defs>
 
-                    {/* Horizontal Gridlines */}
-                    {[0, 45, 90, 135].map((y) => (
-                      <line
-                        key={y}
-                        x1="0"
-                        y1={y}
-                        x2="500"
-                        y2={y}
-                        stroke="#DEE6BD"
-                        strokeDasharray="4 4"
-                        strokeWidth="1"
-                      />
-                    ))}
+                      {/* Horizontal Gridlines */}
+                      {[20, 62, 104, 145].map((y) => (
+                        <line
+                          key={y}
+                          x1="0"
+                          y1={y}
+                          x2="500"
+                          y2={y}
+                          stroke="#DEE6BD"
+                          strokeDasharray="4 4"
+                          strokeWidth="1"
+                          vectorEffect="non-scaling-stroke"
+                        />
+                      ))}
 
-                    {/* Gradient Area Fill */}
-                    {(() => {
-                      const points = activeTrendData.map((d, i) => {
-                        const x = (i / (activeTrendData.length - 1)) * 500;
-                        const y = 160 - (d.sessions / maxSessions) * 130;
-                        return `${x},${y}`;
-                      });
-                      const dArea = `M 0,160 L ${points.join(' L ')} L 500,160 Z`;
-                      const dLine = `M ${points.join(' L ')}`;
+                      {/* Gradient Area Fill & Trend Line */}
+                      {(() => {
+                        const points = activeTrendData.map((d, i) => {
+                          const x = activeTrendData.length > 1 ? (i / (activeTrendData.length - 1)) * 500 : 0;
+                          const y = 145 - (d.sessions / maxSessions) * 120;
+                          return `${x},${y}`;
+                        });
+                        const dArea = `M 0,145 L ${points.join(' L ')} L 500,145 Z`;
+                        const dLine = `M ${points.join(' L ')}`;
 
-                      return (
-                        <>
-                          <path d={dArea} fill="url(#areaGradient)" />
-                          <path
-                            d={dLine}
-                            fill="none"
-                            stroke="url(#lineGradient)"
-                            strokeWidth="3.5"
-                            strokeLinecap="round"
-                          />
-                        </>
-                      );
-                    })()}
+                        return (
+                          <>
+                            <path d={dArea} fill="url(#areaGradient)" />
+                            <path
+                              d={dLine}
+                              fill="none"
+                              stroke="url(#lineGradient)"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </>
+                        );
+                      })()}
+                    </svg>
 
-                    {/* Interactive Points */}
+                    {/* Circular HTML Point Markers (Always 1:1 round, never squished) */}
                     {activeTrendData.map((d, i) => {
-                      const x = (i / (activeTrendData.length - 1)) * 500;
-                      const y = 160 - (d.sessions / maxSessions) * 130;
+                      const xPercent = activeTrendData.length > 1 ? (i / (activeTrendData.length - 1)) * 100 : 0;
+                      const ySvg = 145 - (d.sessions / maxSessions) * 120;
+                      const yPercent = (ySvg / 160) * 100;
                       const isHovered = activeChartPoint === i;
+                      const tooltipPos =
+                        i === 0 ? 'left-0 translate-x-0' : i === activeTrendData.length - 1 ? 'right-0 translate-x-0' : 'left-1/2 -translate-x-1/2';
 
                       return (
-                        <g key={i}>
-                          <circle
-                            cx={x}
-                            cy={y}
-                            r={isHovered ? 6 : 4}
-                            fill="#FDFFEB"
-                            stroke="#4B2E1F"
-                            strokeWidth={isHovered ? 3.5 : 2.5}
-                            className="cursor-pointer transition-all"
+                        <div
+                          key={i}
+                          style={{ left: `${xPercent}%`, top: `${yPercent}%` }}
+                          className="absolute -translate-x-1/2 -translate-y-1/2 z-10"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setActiveChartPoint(isHovered ? null : i)}
                             onMouseEnter={() => setActiveChartPoint(i)}
                             onMouseLeave={() => setActiveChartPoint(null)}
+                            aria-label={`${d.label}: ${d.sessions} Sessions`}
+                            className={`block rounded-full bg-[#FDFFEB] border-2 border-[#4B2E1F] transition-transform cursor-pointer shadow-2xs ${
+                              isHovered ? 'h-3.5 w-3.5 scale-110 ring-2 ring-[#F4B8A5]' : 'h-2.5 w-2.5 sm:h-3 sm:w-3'
+                            }`}
                           />
                           {isHovered && (
-                            <g>
-                              <rect
-                                x={Math.min(Math.max(x - 45, 10), 410)}
-                                y={y - 38}
-                                width="90"
-                                height="28"
-                                rx="6"
-                                fill="#4B2E1F"
-                              />
-                              <text
-                                x={Math.min(Math.max(x - 45, 10), 410) + 45}
-                                y={y - 20}
-                                textAnchor="middle"
-                                fill="#FDFFEB"
-                                fontSize="11"
-                                fontWeight="bold"
-                                fontFamily="sans-serif"
-                              >
-                                {d.sessions} Sessions
-                              </text>
-                            </g>
+                            <div
+                              className={`absolute bottom-full mb-2 ${tooltipPos} whitespace-nowrap rounded-md bg-[#4B2E1F] px-2.5 py-1 text-[11px] font-bold text-[#FDFFEB] shadow-md pointer-events-none z-20`}
+                            >
+                              {d.sessions} Sessions
+                            </div>
                           )}
-                        </g>
+                        </div>
                       );
                     })}
-                  </svg>
+                  </div>
 
                   {/* X-axis labels */}
-                  <div className="flex justify-between text-[11px] text-[#4B2E1F]/60 mt-2 px-1">
+                  <div className="flex justify-between text-[11px] text-[#4B2E1F]/65 mt-2.5 px-0.5">
                     {activeTrendData.map((d, i) => (
                       <span key={i} className="font-medium">
                         {d.label}
@@ -1013,7 +1008,7 @@ export const AdminDashboard: React.FC = () => {
             {/* Quick action section: pending frames preview */}
             {pendingFramesCount > 0 && (
               <div className="rounded-xl border border-amber-300 bg-amber-50/50 p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
                     <Clock className="h-4 w-4 text-amber-700" />
                     <h2 className="text-sm font-semibold text-amber-950">
@@ -1068,7 +1063,7 @@ export const AdminDashboard: React.FC = () => {
                             ))}
                           </div>
                         )}
-                        <div className="mt-2 flex items-center gap-1.5">
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
                           <button
                             onClick={() => handleApproveFrame(frame)}
                             className="rounded bg-emerald-700 text-white px-2.5 py-1 text-[10px] font-semibold hover:bg-emerald-800 transition-colors cursor-pointer"
@@ -1121,8 +1116,111 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Table Container */}
-            <div className="rounded-xl border border-[#DEE6BD] bg-white shadow-xs overflow-hidden">
+            {/* Mobile Compact Card List (md:hidden) */}
+            <div className="md:hidden space-y-2.5">
+              {frames.map((f) => (
+                <div
+                  key={f.id}
+                  className="rounded-xl border border-[#DEE6BD] bg-white p-3 shadow-xs flex items-center gap-3"
+                >
+                  <button
+                    onClick={() => setSelectedDetailFrame(f)}
+                    className="h-14 w-10 shrink-0 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] p-0.5 cursor-pointer"
+                    title="Inspect frame"
+                  >
+                    <img src={f.image} alt={f.name} className="h-full w-full object-contain" />
+                  </button>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <button
+                        onClick={() => setSelectedDetailFrame(f)}
+                        className="text-xs font-bold text-[#4B2E1F] truncate text-left cursor-pointer"
+                      >
+                        {f.name}
+                      </button>
+                      <span
+                        className={`shrink-0 text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${
+                          f.status === 'approved'
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : f.status === 'pending_review'
+                            ? 'bg-amber-100 text-amber-800'
+                            : f.status === 'rejected'
+                            ? 'bg-red-100 text-red-800'
+                            : 'bg-[#DEE6BD]/50 text-[#4B2E1F]'
+                        }`}
+                      >
+                        {f.status.replace('_', ' ')}
+                      </span>
+                    </div>
+
+                    <div className="text-[11px] text-[#4B2E1F]/70 mt-0.5 truncate">
+                      {f.author} • {f.category} • {f.count} Poses
+                    </div>
+
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                      <button
+                        onClick={() => setSelectedDetailFrame(f)}
+                        className="inline-flex items-center gap-1 rounded-md border border-[#DEE6BD] bg-[#FDFFEB] text-[#4B2E1F] px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                      >
+                        <Eye className="h-3 w-3" />
+                        <span>Inspect</span>
+                      </button>
+                      {f.status === 'pending_review' && (
+                        <>
+                          <button
+                            onClick={() => handleApproveFrame(f)}
+                            className="inline-flex items-center gap-1 rounded-md bg-emerald-700 text-white px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                          >
+                            <Check className="h-3 w-3" />
+                            <span>Approve</span>
+                          </button>
+                          <button
+                            onClick={() => handleOpenRejectFrame(f)}
+                            className="inline-flex items-center gap-1 rounded-md bg-red-700 text-white px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                          >
+                            <X className="h-3 w-3" />
+                            <span>Reject</span>
+                          </button>
+                        </>
+                      )}
+                      {f.status === 'approved' && (
+                        <button
+                          onClick={() => handleToggleFrameActive(f)}
+                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold cursor-pointer ${
+                            f.is_active
+                              ? 'border-emerald-300 bg-emerald-100 text-emerald-800'
+                              : 'border-[#DEE6BD] bg-[#FDFFEB] text-[#4B2E1F]/70'
+                          }`}
+                        >
+                          <Power className="h-3 w-3" />
+                          <span>{f.is_active ? 'Active' : 'Hidden'}</span>
+                        </button>
+                      )}
+                      {f.status === 'archived' && (
+                        <button
+                          onClick={() => handleUnarchiveFrame(f)}
+                          className="inline-flex items-center gap-1 rounded-md bg-emerald-700 text-white px-2 py-1 text-[10px] font-semibold cursor-pointer"
+                        >
+                          <Archive className="h-3 w-3 rotate-180" />
+                          <span>Restore</span>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleDeleteFrame(f)}
+                        className="inline-flex items-center justify-center h-6 w-6 rounded-md border border-red-200 bg-red-50 text-red-600 cursor-pointer ml-auto"
+                        aria-label="Delete Frame"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Table Container (hidden md:block) */}
+            <div className="hidden md:block rounded-xl border border-[#DEE6BD] bg-white shadow-xs overflow-hidden">
               <div className="overflow-x-auto relative">
                 <table className="w-full text-left text-xs border-collapse min-w-[700px]">
                   <thead className="bg-[#FDFFEB] text-[#4B2E1F]/70 uppercase tracking-wider border-b border-[#DEE6BD]">
@@ -1357,7 +1455,62 @@ export const AdminDashboard: React.FC = () => {
                   No registered creator accounts yet.
                 </div>
               ) : (
-                <div className="overflow-x-auto relative">
+                <>
+                  {/* Mobile Creator Cards (md:hidden) */}
+                  <div className="md:hidden divide-y divide-[#DEE6BD]">
+                    {creatorUsers.map((creator) => {
+                      const isSuspended = creator.creatorStatus === 'suspended';
+                      const creatorFrameCount = frames.filter((f) => f.creator_id === creator.id).length;
+                      return (
+                        <div key={creator.id} className="p-3.5 flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="h-9 w-9 rounded-lg bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] flex items-center justify-center font-bold text-xs shrink-0">
+                              {creator.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="text-xs font-bold text-[#4B2E1F] truncate">{creator.name}</span>
+                                <span
+                                  className={`shrink-0 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase ${
+                                    isSuspended ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'
+                                  }`}
+                                >
+                                  {isSuspended ? 'Suspended' : 'Active'}
+                                </span>
+                              </div>
+                              <div className="text-[10px] text-[#4B2E1F]/65 truncate">
+                                @{creator.username || 'creator'} • {creatorFrameCount} {creatorFrameCount === 1 ? 'Frame' : 'Frames'}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              onClick={() => handleToggleCreatorStatus(creator)}
+                              className={`h-8 w-8 rounded-lg flex items-center justify-center cursor-pointer ${
+                                isSuspended
+                                  ? 'bg-emerald-700 text-white'
+                                  : 'border border-amber-300 bg-amber-50 text-amber-800'
+                              }`}
+                              title={isSuspended ? 'Activate Creator' : 'Suspend Creator'}
+                            >
+                              {isSuspended ? <UserCheck className="h-3.5 w-3.5" /> : <UserX className="h-3.5 w-3.5" />}
+                            </button>
+                            <button
+                              onClick={() => setDeleteConfirmCreator(creator)}
+                              className="h-8 w-8 rounded-lg border border-red-200 bg-red-50 text-red-600 flex items-center justify-center cursor-pointer"
+                              title="Delete Creator"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop/Tablet Table (hidden md:block) */}
+                  <div className="hidden md:block overflow-x-auto relative">
                   <table className="w-full text-left text-xs border-collapse min-w-[700px]">
                     <thead className="bg-[#FDFFEB] text-[#4B2E1F]/70 uppercase tracking-wider border-b border-[#DEE6BD]">
                       <tr>
@@ -1453,6 +1606,7 @@ export const AdminDashboard: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
+                </>
               )}
             </div>
           </div>
@@ -1479,7 +1633,7 @@ export const AdminDashboard: React.FC = () => {
                   <p className="text-xs text-[#4B2E1F]/60">No session strips recorded yet.</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
                   {guestPhotos.map((photo) => (
                     <div
                       key={photo.id}
@@ -1521,7 +1675,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="rounded-xl border border-[#DEE6BD] bg-white p-5 shadow-xs">
               <div className="divide-y divide-[#DEE6BD]">
                 {auditLogs.map((log) => (
-                  <div key={log.id} className="py-3.5 flex items-start justify-between gap-4">
+                  <div key={log.id} className="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-4">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-xs text-[#4B2E1F]">{log.action}</span>
@@ -1628,7 +1782,7 @@ export const AdminDashboard: React.FC = () => {
       {/* Floating Button to Guest Home (Melayang di Kanan Bawah) */}
       <button
         onClick={() => navigate('/')}
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#4B2E1F] hover:bg-[#3D2418] text-[#FDFFEB] px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-bold shadow-xl border-2 border-[#DEE6BD] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-[#4B2E1F] hover:bg-[#3D2418] text-[#FDFFEB] px-3.5 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold shadow-xl border-2 border-[#DEE6BD] hover:scale-105 active:scale-95 transition-all cursor-pointer group"
         title="Return to Guest Home"
       >
         <Home className="h-4 w-4 text-[#F4B8A5] group-hover:rotate-12 transition-transform" />

@@ -265,11 +265,11 @@ export const ResultPage: React.FC = () => {
 
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-16">
+    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-10 sm:pb-16">
       {/* Top Navbar */}
       <header className="fixed top-0 z-50 w-full border-b border-[#3D2418] bg-[#4B2E1F] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:px-10">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={() =>
                 navigate('/filters', {
@@ -285,7 +285,7 @@ export const ResultPage: React.FC = () => {
                   },
                 })
               }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
               aria-label="Kembali ke Filter"
               title="Kembali ke Penyesuaian Filter"
             >
@@ -293,7 +293,7 @@ export const ResultPage: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
+              className="text-xl sm:text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
             >
               Pop<span className="text-[#F4B8A5]">@</span><span className="text-[#FDFFEB] italic">Pic!</span>
             </button>
@@ -305,7 +305,7 @@ export const ResultPage: React.FC = () => {
                   state: { frameCount, frameImage, slots, figmaWidth, frameName, creatorName, photos },
                 })
               }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
               aria-label="Ulangi Foto"
               title="Ulangi Foto (Retake)"
             >
@@ -316,7 +316,7 @@ export const ResultPage: React.FC = () => {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-18 pb-8 md:px-8 flex flex-col">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-16 sm:pt-18 pb-6 sm:pb-8 md:px-8 flex flex-col">
         {/* PROGRESS STEPPER (Step 4: Download & Share) */}
         <div className="shrink-0 pt-0.5 pb-1">
           <PhotoSessionStepper
@@ -347,7 +347,7 @@ export const ResultPage: React.FC = () => {
         </div>
 
         {/* Phase Header Bar */}
-        <div className="mb-3 flex shrink-0 items-center justify-between gap-4 border-b border-[#DEE6BD] pb-2">
+        <div className="mb-3 flex flex-col md:flex-row shrink-0 md:items-center justify-between gap-2.5 md:gap-4 border-b border-[#DEE6BD] pb-2.5">
           <div>
             <div className="flex items-center gap-2">
               <span className="rounded-md bg-[#DEE6BD] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#C5D09D]">
@@ -355,7 +355,7 @@ export const ResultPage: React.FC = () => {
               </span>
               <span className="text-xs text-[#4B2E1F]/70 font-medium">Siap Dibagikan</span>
             </div>
-            <h1 className="text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
+            <h1 className="text-base sm:text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
               Pop@Pic! Photo Strip Results
             </h1>
             <p className="text-xs text-[#4B2E1F]/70">
@@ -363,7 +363,7 @@ export const ResultPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => navigate('/')}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] hover:bg-white px-3 py-1.5 text-xs font-semibold text-[#4B2E1F] transition-colors shadow-2xs cursor-pointer"
@@ -401,9 +401,9 @@ export const ResultPage: React.FC = () => {
         </div>
 
         {/* Section: 2 Columns */}
-        <section className="flex flex-1 flex-col gap-5 lg:flex-row items-start">
-          {/* LEFT: PREVIEW RESULT (Dikecilkan sedikit agar lebih seimbang) */}
-          <div className="flex flex-1 flex-col rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-3 sm:p-4 shadow-sm min-h-115 lg:min-h-145 xl:min-h-155 items-center justify-center relative">
+        <section className="flex flex-1 flex-col gap-4 lg:gap-5 lg:flex-row items-stretch lg:items-start">
+          {/* LEFT: PREVIEW RESULT */}
+          <div className="flex w-full flex-1 flex-col rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-3 sm:p-4 shadow-sm min-h-[260px] sm:min-h-[360px] lg:min-h-[540px] xl:min-h-[600px] items-center justify-center relative">
             {isProcessing && (
               <div className="absolute inset-0 bg-[#FDFFEB]/85 backdrop-blur-xs flex flex-col items-center justify-center rounded-2xl z-20">
                 <div className="h-8 w-8 border-3 border-[#4B2E1F] border-t-transparent rounded-full animate-spin mb-2" />
@@ -413,18 +413,18 @@ export const ResultPage: React.FC = () => {
               </div>
             )}
 
-            <div className="relative flex h-full w-full items-center justify-center p-1 sm:p-2">
+            <div className="relative flex h-full w-full items-center justify-center p-1 sm:p-2 pt-8 sm:pt-2">
               <canvas
                 ref={canvasRef}
-                className="max-h-130 lg:max-h-150 xl:max-h-162.5 h-auto w-auto max-w-full rounded-xl border border-[#B8C8DB] shadow-lg object-contain transition-all"
+                className="max-h-[300px] sm:max-h-[400px] lg:max-h-[580px] xl:max-h-[640px] h-auto w-auto max-w-full rounded-xl border border-[#B8C8DB] shadow-lg object-contain transition-all"
               />
             </div>
 
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-              <span className="rounded-md bg-[#4B2E1F]/90 backdrop-blur-md px-2.5 py-1 text-xs font-semibold text-[#FDFFEB] shadow-xs">
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1.5 sm:gap-2">
+              <span className="rounded-md bg-[#4B2E1F]/90 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-[#FDFFEB] shadow-xs">
                 Final Photo Strip
               </span>
-              <span className="rounded-md bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shadow-xs">
+              <span className="rounded-md bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 shadow-xs">
                 <Sparkles className="h-3 w-3 text-[#F4B8A5]" />
                 {selectedFilter.name}
               </span>
@@ -437,8 +437,8 @@ export const ResultPage: React.FC = () => {
             )}
           </div>
 
-          {/* RIGHT: DOWNLOAD ACTIONS AND QR SHARING (Ukuran pas tanpa space kosong) */}
-          <div className="w-full lg:w-115 xl:w-125 shrink-0 flex flex-col gap-4 rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-5 sm:p-6 shadow-sm">
+          {/* RIGHT: DOWNLOAD ACTIONS AND QR SHARING */}
+          <div className="w-full lg:w-[440px] xl:w-[480px] shrink-0 flex flex-col gap-4 rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-4 sm:p-6 shadow-sm">
             {/* Card Title */}
             <div className="flex items-center justify-between border-b border-[#B8C8DB] pb-3">
               <div>
@@ -449,9 +449,6 @@ export const ResultPage: React.FC = () => {
                   Download the photo strip or scan the QR Code on your phone
                 </p>
               </div>
-              <span className="text-[10px] font-semibold text-[#4B2E1F] bg-[#FDFFEB] border border-[#DEE6BD] px-2.5 py-1 rounded-md shadow-2xs">
-                PNG Format
-              </span>
             </div>
 
             {/* Main Download & Copy Buttons */}

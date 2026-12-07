@@ -83,9 +83,9 @@ export const CreatorLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFFEB] text-[#4B2E1F] font-sans flex flex-col justify-between py-10 px-6">
+    <div className="min-h-screen bg-[#FDFFEB] text-[#4B2E1F] font-sans flex flex-col justify-between py-6 sm:py-10 px-4 sm:px-6">
       {/* Top Bar */}
-      <div className="mx-auto w-full max-w-md flex items-center justify-between mb-6">
+      <div className="mx-auto w-full max-w-md flex items-center justify-between mb-4 sm:mb-6">
         <button
           onClick={() => navigate('/')}
           className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEE6BD] bg-[#FDFFEB] text-[#4B2E1F] transition-colors hover:bg-[#DEE6BD] cursor-pointer shadow-xs"
@@ -101,7 +101,7 @@ export const CreatorLogin: React.FC = () => {
       </div>
 
       {/* Main Card */}
-      <div className="mx-auto w-full max-w-md rounded-xl bg-white p-7 md:p-8 shadow-xs border border-[#DEE6BD]">
+      <div className="mx-auto w-full max-w-md rounded-xl bg-white p-5 sm:p-7 md:p-8 shadow-xs border border-[#DEE6BD]">
         {/* Header Branding */}
         <div className="text-center mb-6">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-lg bg-[#4B2E1F] text-[#FDFFEB] mb-3 shadow-xs">

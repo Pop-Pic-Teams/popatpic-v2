@@ -10,6 +10,7 @@ export interface PhotoSessionStepperProps {
 interface StepItem {
   number: 1 | 2 | 3 | 4;
   title: string;
+  shortTitle: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
@@ -17,21 +18,25 @@ const STEPS: StepItem[] = [
   {
     number: 1,
     title: '1. Choose Frame',
+    shortTitle: '1. Frame',
     icon: Sparkles,
   },
   {
     number: 2,
     title: '2. Take Photos',
+    shortTitle: '2. Photo',
     icon: Camera,
   },
   {
     number: 3,
     title: '3. Add Filters',
+    shortTitle: '3. Filter',
     icon: Wand2,
   },
   {
     number: 4,
     title: '4. Download & Share',
+    shortTitle: '4. Share',
     icon: QrCode,
   },
 ];
@@ -41,26 +46,19 @@ export const PhotoSessionStepper: React.FC<PhotoSessionStepperProps> = ({
   className = '',
   onStepClick,
 }) => {
-  return (
-    <div className={`w-full max-w-3xl mx-auto px-2 py-1.5 sm:py-2 ${className}`}>
-      <div className="relative flex items-center justify-between">
-        {/* Continuous background connecting line */}
-        <div className="absolute top-3.5 left-8 right-8 h-[2px] bg-[#919386]/25 -z-0" />
+  const progressPercent =
+    currentStep === 1 ? '0%' : currentStep === 2 ? '33.33%' : currentStep === 3 ? '66.66%' : '100%';
 
-        {/* Dynamic active progress bar */}
-        <div
-          className="absolute top-3.5 left-8 h-[2px] bg-[#4B2E1F] transition-all duration-500 -z-0"
-          style={{
-            width:
-              currentStep === 1
-                ? '0%'
-                : currentStep === 2
-                  ? '33.33%'
-                  : currentStep === 3
-                    ? '66.66%'
-                    : 'calc(100% - 4rem)',
-          }}
-        />
+  return (
+    <div className={`w-full max-w-3xl mx-auto px-1 sm:px-2 py-1.5 sm:py-2 ${className}`}>
+      <div className="relative flex items-center justify-between">
+        {/* Continuous background connecting line + dynamic progress */}
+        <div className="absolute top-3.5 left-6 right-6 sm:left-8 sm:right-8 h-[2px] bg-[#919386]/25 -z-0">
+          <div
+            className="h-full bg-[#4B2E1F] transition-all duration-500"
+            style={{ width: progressPercent }}
+          />
+        </div>
 
         {STEPS.map((step) => {
           const isCompleted = currentStep > step.number;
@@ -97,7 +95,7 @@ export const PhotoSessionStepper: React.FC<PhotoSessionStepperProps> = ({
               {/* Label */}
               <div className="mt-1 text-center">
                 <span
-                  className={`text-[11px] sm:text-xs font-semibold tracking-tight transition-colors ${
+                  className={`text-[10px] sm:text-xs font-semibold tracking-tight transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-[#4B2E1F] font-bold'
                       : isCompleted
@@ -105,7 +103,8 @@ export const PhotoSessionStepper: React.FC<PhotoSessionStepperProps> = ({
                         : 'text-[#919386]'
                   }`}
                 >
-                  {step.title}
+                  <span className="sm:hidden">{step.shortTitle}</span>
+                  <span className="hidden sm:inline">{step.title}</span>
                 </span>
 
                 {/* Active Underline indicator */}

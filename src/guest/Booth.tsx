@@ -261,14 +261,14 @@ export const BoothPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-16">
+    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-10 sm:pb-16">
       {/* Top Header Navbar */}
       <header className="fixed top-0 z-50 w-full border-b border-[#3D2418] bg-[#4B2E1F] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => navigate('/frames')}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
               aria-label="Change Frame"
               title="Back to Frame Gallery"
             >
@@ -276,23 +276,25 @@ export const BoothPage: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
+              className="text-xl sm:text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
             >
               Pop<span className="text-[#F4B8A5]">@</span><span className="text-[#FDFFEB] italic">Pic!</span>
             </button>
           </div>
-          <div className="flex items-center gap-3 text-xs text-[#FDFFEB]/80">
-            <span className="font-serif text-sm font-normal text-[#FDFFEB] hidden sm:inline">
+          <div className="flex items-center gap-2 sm:gap-3 text-xs text-[#FDFFEB]/80">
+            <span className="font-serif text-sm font-normal text-[#FDFFEB] hidden sm:inline truncate max-w-[180px]">
               {frameName}
             </span>
             <span className="hidden sm:inline">•</span>
-            <span>{frameCount} Pose</span>
+            <span className="rounded-md bg-[#3D2418] px-2 py-0.5 text-[11px] font-semibold text-[#FDFFEB] border border-[#DEE6BD]/20">
+              {frameCount} Pose
+            </span>
           </div>
         </div>
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 mx-auto w-full max-w-6xl px-3 sm:px-6 pt-17 pb-4 flex flex-col items-center">
+      <main className="flex-1 mx-auto w-full max-w-6xl px-3 sm:px-6 pt-16 sm:pt-18 pb-4 flex flex-col items-center">
         {/* PROGRESS STEPPER (Active on Step 2: Take Photos) */}
         <div className="w-full shrink-0 pt-0.5 pb-1">
           <PhotoSessionStepper
@@ -309,7 +311,7 @@ export const BoothPage: React.FC = () => {
         </div>
 
         {/* Top Session Title Bar */}
-        <div className="w-full mb-3 flex items-center justify-between border-b border-[#DEE6BD] pb-2">
+        <div className="w-full mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#DEE6BD] pb-2.5">
           <div>
             <div className="flex items-center gap-2">
               <span className="rounded-md bg-[#DEE6BD] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#C5D09D]">
@@ -319,12 +321,12 @@ export const BoothPage: React.FC = () => {
                 {photos.length}/{frameCount} Photos Captured
               </span>
             </div>
-            <h1 className="text-lg sm:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
+            <h1 className="text-base sm:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
               Live Photobooth Webcam
             </h1>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => navigate('/frames')}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#DE9784] bg-[#F4B8A5] hover:bg-[#EAA996] px-3 py-1.5 text-xs font-semibold text-[#4B2E1F] transition-colors shadow-2xs cursor-pointer"
@@ -415,8 +417,8 @@ export const BoothPage: React.FC = () => {
                 )}
               </div>
 
-              {/* VIEWFINDER: RASIO 16:9 DIPERTAHANKAN */}
-              <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center border border-[#3D2418]/30 shadow-inner">
+              {/* VIEWFINDER: RASIO 16:9 DIPERTAHANKAN & EYE-LEVEL DI MOBILE/TABLET */}
+              <div className="relative w-full aspect-video max-h-[42vh] sm:max-h-[50vh] lg:max-h-none rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center border border-[#3D2418]/30 shadow-inner">
                 {flashActive && (
                   <div className="absolute inset-0 bg-white z-40 transition-opacity duration-150 animate-out fade-out" />
                 )}
@@ -493,7 +495,7 @@ export const BoothPage: React.FC = () => {
               </div>
 
               {/* Bottom Action Bar: Shoot Buttons and Upload Trigger */}
-              <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <input
                     ref={fileInputRef}
@@ -514,7 +516,7 @@ export const BoothPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 ml-auto">
                   {photos.length > 0 && !isShooting && (
                     <button
                       onClick={() => setPhotos([])}
@@ -560,7 +562,7 @@ export const BoothPage: React.FC = () => {
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#DEE6BD] shrink-0">
                   <div>
                     <h2 className="text-xs sm:text-sm font-serif font-bold text-[#4B2E1F]">
-                      `Slot Results (${photos.length}/${frameCount})`
+                      Slot Results ({photos.length}/{frameCount})
                     </h2>
                     <span className="text-[10px] text-[#4B2E1F]/70">
                       Poses Captured
@@ -595,7 +597,7 @@ export const BoothPage: React.FC = () => {
                           </span>
 
                           {/* Retake badge */}
-                          <div className="absolute bottom-1 right-1 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                          <div className="absolute bottom-1 right-1 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity">
                             {photoSource === 'camera' ? (
                               <button
                                 onClick={() => handleRetakeSingleShot(idx)}
@@ -622,7 +624,7 @@ export const BoothPage: React.FC = () => {
                           </div>
 
                           {/* Hover Overlay with Retake Action */}
-                          <div className="hidden sm:flex absolute inset-0 bg-[#4B2E1F]/60 opacity-0 group-hover:opacity-100 transition-opacity flex-col items-center justify-center p-1.5 gap-1">
+                          <div className="hidden lg:flex absolute inset-0 bg-[#4B2E1F]/60 opacity-0 group-hover:opacity-100 transition-opacity flex-col items-center justify-center p-1.5 gap-1">
                             <span className="text-[10px] font-bold text-[#FDFFEB]">Pose #{shot}</span>
                             {photoSource === 'camera' ? (
                               <button

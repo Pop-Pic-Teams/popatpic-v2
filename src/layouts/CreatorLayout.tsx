@@ -59,7 +59,7 @@ export const CreatorLayout: React.FC<CreatorLayoutProps> = ({
       />
 
       {/* Main Content Area */}
-      <div className="flex-1 h-screen overflow-y-auto">
+      <div className="flex-1 min-w-0 min-h-screen lg:h-screen lg:overflow-y-auto pt-14 lg:pt-0">
         {children}
       </div>
     </div>

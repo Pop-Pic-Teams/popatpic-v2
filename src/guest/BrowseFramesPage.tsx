@@ -153,36 +153,36 @@ export const BrowseFramesPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#D2DDEA] text-[#4B2E1F] font-sans pt-18 pb-20">
+    <div className="min-h-screen bg-[#D2DDEA] text-[#4B2E1F] font-sans pt-16 sm:pt-18 pb-16 sm:pb-20">
       {/* 4-Step Path Stepper (1. Choose Frame, 2. Take Photos, 3. Add Filters, 4. Download & Share) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-1 pb-0">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-1 pb-0">
         <PhotoSessionStepper currentStep={1} />
       </div>
 
-      {/* Top Header Banner (Dikembalikan ke ukuran semula seperti sebelumnya) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-2 pb-6">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#B8C8DB] pb-6">
+      {/* Top Header Banner */}
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 pt-2 pb-4 sm:pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4 border-b border-[#B8C8DB] pb-4 sm:pb-6">
           <div className="max-w-2xl">
-            <h1 className="text-3xl md:text-5xl font-serif tracking-tight text-[#4B2E1F]">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight text-[#4B2E1F]">
               <span className="italic text-[#F4B8A5] font-serif">Creator</span> Frame Gallery
             </h1>
-            <p className="mt-2 text-sm text-[#4B2E1F]/75 leading-relaxed">
-              Explore frame designs with various tags & hashtags. Click a frame card for full details, or tap the camera icon to start your photo session instantly!
+            <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#4B2E1F]/75 leading-relaxed">
+              Explore frame designs with various tags & hashtags. Tap a card for details, or tap the camera icon to start right away!
             </p>
           </div>
 
-          <div className="shrink-0 self-start sm:pt-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFFEB] border border-[#DEE6BD] text-xs sm:text-sm font-semibold text-[#4B2E1F] shadow-2xs">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#DEE6BD] border border-[#C5D09D]" />
+          <div className="shrink-0 self-start sm:pt-1">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFFEB] border border-[#DEE6BD] text-xs font-semibold text-[#4B2E1F] shadow-2xs">
+              <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#DEE6BD] border border-[#C5D09D]" />
               <span>{filteredFrames.length} Frames Available</span>
             </span>
           </div>
         </div>
 
         {/* SEARCH & CREATOR TAG FILTER BAR (Ivory Canvas Box) */}
-        <div className="mt-6 bg-[#FDFFEB] p-4 sm:p-5 rounded-xl border border-[#DEE6BD] shadow-xs space-y-4">
+        <div className="mt-4 sm:mt-5 bg-[#FDFFEB] p-3 sm:p-4 lg:p-5 rounded-xl border border-[#DEE6BD] shadow-xs space-y-3 sm:space-y-4">
           {/* Row 1: Search Input, Pose Dropdown, Creator Tag Dropdown, & Custom Tag Input */}
-          <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 sm:gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4B2E1F]/50" />
@@ -190,8 +190,8 @@ export const BrowseFramesPage: React.FC = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search frames, creators, descriptions, or hashtag #cute..."
-                className="w-full pl-10 pr-9 py-2.5 rounded-lg border border-[#DEE6BD] bg-white text-xs text-[#4B2E1F] placeholder:text-[#4B2E1F]/45 focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] focus:border-[#4B2E1F] transition-all shadow-2xs"
+                placeholder="Search frames, creators, or #tags..."
+                className="w-full pl-10 pr-9 py-2 sm:py-2.5 rounded-lg border border-[#DEE6BD] bg-white text-xs text-[#4B2E1F] placeholder:text-[#4B2E1F]/45 focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] focus:border-[#4B2E1F] transition-all shadow-2xs"
               />
               {searchQuery && (
                 <button
@@ -203,81 +203,83 @@ export const BrowseFramesPage: React.FC = () => {
               )}
             </div>
 
-            {/* Pose Dropdown Filter */}
-            <div className="relative min-w-[140px]">
-              <label htmlFor="pose-dropdown" className="sr-only">Select Pose</label>
-              <div className="relative">
-                <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
-                  <Layers className="h-3.5 w-3.5" />
+            <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3">
+              {/* Pose Dropdown Filter */}
+              <div className="relative sm:min-w-[140px]">
+                <label htmlFor="pose-dropdown" className="sr-only">Select Pose</label>
+                <div className="relative">
+                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
+                    <Layers className="h-3.5 w-3.5" />
+                  </div>
+                  <select
+                    id="pose-dropdown"
+                    value={selectedPose}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setSelectedPose(val === 'All' ? 'All' : Number(val));
+                    }}
+                    className="w-full appearance-none rounded-lg border border-[#DEE6BD] bg-white py-2 sm:py-2.5 pl-8 pr-7 text-xs font-semibold text-[#4B2E1F] hover:border-[#4B2E1F] focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all cursor-pointer shadow-2xs"
+                  >
+                    <option value="All">All poses</option>
+                    <option value="1">1 Pose</option>
+                    <option value="2">2 Poses</option>
+                    <option value="4">4 Poses</option>
+                    <option value="6">6 Poses</option>
+                    <option value="8">8 Poses</option>
+                  </select>
+                  <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </div>
                 </div>
-                <select
-                  id="pose-dropdown"
-                  value={selectedPose}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setSelectedPose(val === 'All' ? 'All' : Number(val));
-                  }}
-                  className="w-full appearance-none rounded-lg border border-[#DEE6BD] bg-white py-2.5 pl-8 pr-8 text-xs font-semibold text-[#4B2E1F] hover:border-[#4B2E1F] focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all cursor-pointer shadow-2xs"
-                >
-                  <option value="All">All poses</option>
-                  <option value="1">1 Pose</option>
-                  <option value="2">2 Poses</option>
-                  <option value="4">4 Poses</option>
-                  <option value="6">6 Poses</option>
-                  <option value="8">8 Poses</option>
-                </select>
-                <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
-                  <ChevronDown className="h-3.5 w-3.5" />
+              </div>
+
+              {/* Creator Tag Dropdown */}
+              <div className="relative sm:min-w-[160px]">
+                <label htmlFor="creator-tag-dropdown" className="sr-only">Creator Tags</label>
+                <div className="relative">
+                  <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
+                    <Hash className="h-3.5 w-3.5" />
+                  </div>
+                  <select
+                    id="creator-tag-dropdown"
+                    value=""
+                    onChange={(e) => {
+                      if (e.target.value) {
+                        toggleTag(e.target.value);
+                      }
+                    }}
+                    className="w-full appearance-none rounded-lg border border-[#DEE6BD] bg-white py-2 sm:py-2.5 pl-8 pr-7 text-xs font-semibold text-[#4B2E1F] hover:border-[#4B2E1F] focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all cursor-pointer shadow-2xs"
+                  >
+                    <option value="">Creator tags</option>
+                    {allCreatorTags.map((tag) => (
+                      <option key={tag} value={tag}>
+                        #{tag}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Creator Tag Dropdown (Tag yang Ditambahkan oleh Kreator) */}
-            <div className="relative min-w-[160px]">
-              <label htmlFor="creator-tag-dropdown" className="sr-only">Creator Tags</label>
-              <div className="relative">
-                <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
-                  <Hash className="h-3.5 w-3.5" />
-                </div>
-                <select
-                  id="creator-tag-dropdown"
-                  value=""
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      toggleTag(e.target.value);
-                    }
-                  }}
-                  className="w-full appearance-none rounded-lg border border-[#DEE6BD] bg-white py-2.5 pl-8 pr-8 text-xs font-semibold text-[#4B2E1F] hover:border-[#4B2E1F] focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all cursor-pointer shadow-2xs"
-                >
-                  <option value="">Select creator tags</option>
-                  {allCreatorTags.map((tag) => (
-                    <option key={tag} value={tag}>
-                      #{tag}
-                    </option>
-                  ))}
-                </select>
-                <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4B2E1F]/60">
-                  <ChevronDown className="h-3.5 w-3.5" />
-                </div>
-              </div>
-            </div>
-
-            {/* Custom Tag Input Form (Tag Ditambahkan oleh Kreator/User) */}
+            {/* Custom Tag Input Form */}
             <form onSubmit={handleAddCustomTag} className="flex items-center gap-1.5">
-              <div className="relative flex-1 sm:w-44">
+              <div className="relative flex-1 lg:w-44">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4B2E1F]/50 text-xs font-bold">#</span>
                 <input
                   type="text"
                   value={customTagInput}
                   onChange={(e) => setCustomTagInput(e.target.value)}
                   placeholder="Type a creator tag..."
-                  className="w-full pl-7 pr-3 py-2.5 rounded-lg border border-[#DEE6BD] bg-white text-xs text-[#4B2E1F] placeholder:text-[#4B2E1F]/45 focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all shadow-2xs"
+                  className="w-full pl-7 pr-3 py-2 sm:py-2.5 rounded-lg border border-[#DEE6BD] bg-white text-xs text-[#4B2E1F] placeholder:text-[#4B2E1F]/45 focus:outline-none focus:ring-1 focus:ring-[#4B2E1F] transition-all shadow-2xs"
                 />
               </div>
               <button
                 type="submit"
                 disabled={!customTagInput.trim()}
-                className="flex items-center justify-center gap-1 px-3 py-2.5 rounded-lg bg-[#4B2E1F] hover:bg-[#3D2418] disabled:opacity-40 text-[#FDFFEB] text-xs font-semibold transition-all cursor-pointer shadow-2xs shrink-0"
+                className="flex items-center justify-center gap-1 px-3 py-2 sm:py-2.5 rounded-lg bg-[#4B2E1F] hover:bg-[#3D2418] disabled:opacity-40 text-[#FDFFEB] text-xs font-semibold transition-all cursor-pointer shadow-2xs shrink-0"
                 title="Add Creator Tag"
               >
                 <Plus className="h-3.5 w-3.5" />
@@ -334,10 +336,10 @@ export const BrowseFramesPage: React.FC = () => {
           </div>
 
           {/* Row 3: Quick Creator Hashtags */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] font-semibold text-[#4B2E1F]/80 mr-1 flex items-center gap-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pt-1">
+            <span className="shrink-0 text-[11px] font-semibold text-[#4B2E1F]/80 mr-1 flex items-center gap-1">
               <Hash className="h-3 w-3 text-[#4B2E1F]/60" />
-              Popular Creator Tags:
+              Popular Tags:
             </span>
             {allCreatorTags.slice(0, 10).map((tag) => {
               const isActive = selectedTags.some((t) => t.toLowerCase() === tag.toLowerCase());
@@ -346,7 +348,7 @@ export const BrowseFramesPage: React.FC = () => {
                   key={tag}
                   type="button"
                   onClick={() => toggleTag(tag)}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer border ${
+                  className={`shrink-0 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer border ${
                     isActive
                       ? 'bg-[#4B2E1F] text-[#FDFFEB] border-[#4B2E1F] shadow-2xs'
                       : 'bg-[#DEE6BD]/60 text-[#4B2E1F] border-[#DEE6BD] hover:bg-[#DEE6BD]'
@@ -361,11 +363,11 @@ export const BrowseFramesPage: React.FC = () => {
       </div>
 
       {/* HORIZONTAL STYLE TABS (Pengelompokan Gaya Ditentukan oleh Admin - Di Antara Card Search & Frame) */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-5 mb-6">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8 mt-3 sm:mt-5 mb-4 sm:mb-6">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-          <span className="shrink-0 text-xs font-bold text-[#4B2E1F] flex items-center gap-1.5 mr-2 pl-0.5">
+          <span className="shrink-0 text-xs font-bold text-[#4B2E1F] flex items-center gap-1.5 mr-1 sm:mr-2 pl-0.5">
             <Sparkles className="h-3.5 w-3.5 text-[#4B2E1F]" />
-            <span>Select Style:</span>
+            <span>Style:</span>
           </span>
 
           {ADMIN_STYLES.map((style) => {
@@ -380,7 +382,7 @@ export const BrowseFramesPage: React.FC = () => {
                 key={style.id}
                 type="button"
                 onClick={() => setSelectedStyle(style.id)}
-                className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                className={`shrink-0 flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-[#4B2E1F] text-[#FDFFEB] shadow-xs ring-2 ring-[#4B2E1F]'
                     : 'bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] hover:bg-[#DEE6BD]/60 shadow-2xs'
@@ -403,9 +405,9 @@ export const BrowseFramesPage: React.FC = () => {
       </div>
 
       {/* PINTEREST MASONRY GRID FEED */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {filteredFrames.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[#4B2E1F]/20 bg-[#FDFFEB] p-12 text-center max-w-lg mx-auto my-12 shadow-xs">
+          <div className="rounded-xl border border-dashed border-[#4B2E1F]/20 bg-[#FDFFEB] p-8 sm:p-12 text-center max-w-lg mx-auto my-8 sm:my-12 shadow-xs">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-[#D2DDEA] text-[#4B2E1F] mb-4 border border-[#B8C8DB]">
               <Search className="h-6 w-6" />
             </div>
@@ -421,7 +423,7 @@ export const BrowseFramesPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-6 space-y-6">
+          <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4 lg:gap-5 space-y-3 sm:space-y-4 lg:space-y-5">
             {filteredFrames.map((frame, index) => {
               const frameTags = frame.tags && frame.tags.length > 0 ? frame.tags : [frame.category];
               const tagColors = [
@@ -437,16 +439,16 @@ export const BrowseFramesPage: React.FC = () => {
                   className="group relative break-inside-avoid rounded-xl border border-[#3D2418] bg-[#4B2E1F] overflow-hidden shadow-xs hover:border-[#2C1B12] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between text-left"
                 >
                   {/* Clean Frame Artwork Container */}
-                  <div className="relative bg-[#FDFFEB] overflow-hidden flex items-center justify-center p-3">
+                  <div className="relative bg-[#FDFFEB] overflow-hidden flex items-center justify-center p-2 sm:p-3">
                     <img
                       src={frame.image}
                       alt={frame.name}
-                      className="w-full object-contain max-h-[460px] transition-transform duration-300 group-hover:scale-[1.01]"
+                      className="w-full object-contain max-h-[200px] sm:max-h-[260px] lg:max-h-[380px] transition-transform duration-300 group-hover:scale-[1.01]"
                       loading="lazy"
                     />
 
-                    {/* Hover Overlay with Icon-Only Camera Button */}
-                    <div className="absolute inset-0 bg-[#4B2E1F]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-end p-3 pointer-events-none">
+                    {/* Touch-friendly / Hover Camera Quick Button */}
+                    <div className="absolute inset-0 bg-[#4B2E1F]/10 lg:bg-[#4B2E1F]/20 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 flex items-end justify-end p-2 sm:p-3 pointer-events-none">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -455,30 +457,29 @@ export const BrowseFramesPage: React.FC = () => {
                         }}
                         title="Use this frame for the photo session"
                         aria-label="Use This Frame"
-
-                        className="pointer-events-auto flex h-9 w-9 items-center justify-center rounded-lg bg-[#F4B8A5] hover:bg-[#EAA996] text-[#4B2E1F] border border-[#DE9784] shadow-md active:scale-95 transition-all cursor-pointer"
+                        className="pointer-events-auto flex h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9 items-center justify-center rounded-lg bg-[#F4B8A5] hover:bg-[#EAA996] text-[#4B2E1F] border border-[#DE9784] shadow-md active:scale-95 transition-all cursor-pointer"
                       >
-                        <Camera className="h-4 w-4 text-[#4B2E1F]" />
+                        <Camera className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#4B2E1F]" />
                       </button>
                     </div>
                   </div>
 
                   {/* Pin Description & Creator Info Area */}
-                  <div className="p-4 bg-[#4B2E1F] border-t border-[#3D2418] flex flex-col justify-between flex-1">
+                  <div className="p-2.5 sm:p-3.5 lg:p-4 bg-[#4B2E1F] border-t border-[#3D2418] flex flex-col justify-between flex-1">
                     <div>
                       {/* Frame Title */}
-                      <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#FDFFEB] line-clamp-1 group-hover:text-[#F4B8A5] transition-colors">
+                      <h3 className="text-sm sm:text-base lg:text-xl font-serif font-bold text-[#FDFFEB] line-clamp-1 group-hover:text-[#F4B8A5] transition-colors">
                         {frame.name}
                       </h3>
 
                       {/* Frame Description */}
-                      <p className="mt-1 text-xs text-[#FDFFEB]/85 line-clamp-2 leading-relaxed">
+                      <p className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-[#FDFFEB]/85 line-clamp-1 sm:line-clamp-2 leading-relaxed">
                         {frame.desc || 'Desain frame artistik resolusi tinggi khusus untuk sesi photobooth kamu.'}
                       </p>
 
                       {/* Multiple Style Tags / Hashtags */}
-                      <div className="mt-2.5 flex flex-wrap gap-1">
-                        {frameTags.map((tag, tIdx) => {
+                      <div className="mt-1.5 sm:mt-2.5 flex flex-wrap gap-1">
+                        {frameTags.slice(0, 3).map((tag, tIdx) => {
                           const clean = tag.replace(/^#/, '');
                           const isSelected = selectedTags.some(
                             (t) => t.toLowerCase() === clean.toLowerCase()
@@ -494,7 +495,7 @@ export const BrowseFramesPage: React.FC = () => {
                                 e.stopPropagation();
                                 toggleTag(clean);
                               }}
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded-md transition-all cursor-pointer border ${colorClass}`}
+                              className={`text-[9px] sm:text-[10px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-md transition-all cursor-pointer border ${colorClass}`}
                               title={`Filter tag #${clean}`}
                             >
                               #{clean}
@@ -505,22 +506,22 @@ export const BrowseFramesPage: React.FC = () => {
                     </div>
 
                     {/* Creator Identity Area */}
-                    <div className="mt-3.5 pt-3 border-t border-[#3D2418] flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#DEE6BD] text-[#4B2E1F] text-xs font-bold">
+                    <div className="mt-2.5 sm:mt-3.5 pt-2 sm:pt-3 border-t border-[#3D2418] flex items-center justify-between gap-1.5 sm:gap-2">
+                      <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                        <div className="flex h-5 w-5 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md bg-[#DEE6BD] text-[#4B2E1F] text-[10px] sm:text-xs font-bold">
                           {frame.author ? frame.author.charAt(0).toUpperCase() : 'C'}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[#FDFFEB] truncate">
+                          <p className="text-[11px] sm:text-xs font-semibold text-[#FDFFEB] truncate">
                             {frame.author}
                           </p>
-                          <p className="text-[10px] text-[#F4B8A5] truncate">
+                          <p className="hidden sm:block text-[10px] text-[#F4B8A5] truncate">
                             @{frame.author.toLowerCase().replace(/\s+/g, '')}
                           </p>
                         </div>
                       </div>
 
-                      <span className="text-[10px] text-[#FDFFEB]/75 font-medium">
+                      <span className="text-[9px] sm:text-[10px] text-[#FDFFEB]/75 font-medium shrink-0">
                         {frame.count} {frame.count === 1 ? 'Pose' : 'Poses'}
                       </span>
                     </div>
@@ -534,28 +535,28 @@ export const BrowseFramesPage: React.FC = () => {
 
       {/* INSPECTION MODAL (Detail View Pinterest Pin) */}
       {inspectingFrame && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in">
-          <div className="relative w-full max-w-3xl overflow-hidden rounded-xl bg-[#D2DDEA] shadow-2xl border border-[#B8C8DB]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4 animate-in fade-in">
+          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#D2DDEA] shadow-2xl border border-[#B8C8DB]">
             {/* Close Button */}
             <button
               onClick={() => setInspectingFrame(null)}
-              className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-[#4B2E1F] text-[#FDFFEB] hover:bg-[#3D2418] transition-colors cursor-pointer border border-[#4B2E1F]"
+              className="sticky sm:absolute top-3 right-3 ml-auto mr-3 mt-3 sm:mr-0 sm:mt-0 z-10 flex h-8 w-8 items-center justify-center rounded-lg bg-[#4B2E1F] text-[#FDFFEB] hover:bg-[#3D2418] transition-colors cursor-pointer border border-[#4B2E1F]"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 -mt-8 sm:mt-0">
               {/* Left: Frame Image */}
-              <div className="bg-[#FDFFEB] p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#B8C8DB]">
+              <div className="bg-[#FDFFEB] p-4 sm:p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#B8C8DB]">
                 <img
                   src={inspectingFrame.image}
                   alt={inspectingFrame.name}
-                  className="max-h-[480px] w-auto object-contain rounded-lg drop-shadow-sm"
+                  className="max-h-[220px] sm:max-h-[300px] md:max-h-[420px] w-auto object-contain rounded-lg drop-shadow-sm"
                 />
               </div>
 
               {/* Right: Details & Action */}
-              <div className="p-6 md:p-8 flex flex-col justify-between">
+              <div className="p-4 sm:p-6 md:p-8 flex flex-col justify-between">
                 <div>
                   {/* Style Hashtags & Pose Info */}
                   <div className="flex flex-wrap items-center gap-1.5 mb-2.5">

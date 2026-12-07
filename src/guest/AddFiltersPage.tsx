@@ -131,14 +131,14 @@ export const AddFiltersPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-16">
+    <div className="min-h-screen flex flex-col bg-[#FDFFEB] text-[#4B2E1F] font-sans pb-10 sm:pb-16">
       {/* Top Header Navbar */}
       <header className="fixed top-0 z-50 w-full border-b border-[#3D2418] bg-[#4B2E1F] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:px-10">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 md:px-10">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={handleBackToBooth}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-[#DEE6BD]/30 bg-[#3D2418] text-[#FDFFEB] transition-colors hover:bg-[#2A180E] cursor-pointer shadow-xs"
               aria-label="Back to Booth"
               title="Back to Booth"
             >
@@ -146,21 +146,23 @@ export const AddFiltersPage: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
+              className="text-xl sm:text-2xl font-serif tracking-tight text-[#FDFFEB] cursor-pointer"
             >
               Pop<span className="text-[#F4B8A5]">@</span><span className="text-[#FDFFEB] italic">Pic!</span>
             </button>
           </div>
           <div className="text-xs text-[#FDFFEB]/80 flex items-center gap-2">
-            <span className="font-serif text-sm font-normal text-[#FDFFEB]">{frameName}</span>
-            <span>•</span>
-            <span>${photos.length} Photos Ready for Filters</span>
+            <span className="font-serif text-sm font-normal text-[#FDFFEB] hidden sm:inline truncate max-w-[160px]">{frameName}</span>
+            <span className="hidden sm:inline">•</span>
+            <span className="rounded-md bg-[#3D2418] px-2 py-0.5 text-[11px] font-semibold text-[#FDFFEB] border border-[#DEE6BD]/20">
+              {photos.length} Photos
+            </span>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-18 pb-8 md:px-8 flex flex-col">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 pt-16 sm:pt-18 pb-6 sm:pb-8 md:px-8 flex flex-col">
         {/* 4-Step Progress Stepper (Active on Step 3: Add Filters) */}
         <div className="shrink-0 pt-0.5 pb-1">
           <PhotoSessionStepper
@@ -176,24 +178,24 @@ export const AddFiltersPage: React.FC = () => {
         </div>
 
         {/* Phase Header Bar */}
-        <div className="mb-3 flex flex-shrink-0 items-center justify-between gap-4 border-b border-[#DEE6BD] pb-2">
+        <div className="mb-3 flex flex-col sm:flex-row flex-shrink-0 sm:items-center justify-between gap-2.5 border-b border-[#DEE6BD] pb-2.5">
           <div className="flex items-center gap-3">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded-md bg-[#F4B8A5] text-[#4B2E1F] font-semibold px-2 py-0.5 text-[10px] uppercase tracking-wider border border-[#DE9784]">
-                  Fase 3: Add Filters
+                  Phase 3: Add Filters
                 </span>
                 <span className="text-xs text-[#4B2E1F]/70 font-medium">
                   Active Filter: <strong className="text-[#4B2E1F]">{activeFilter.name}</strong>
                 </span>
               </div>
-              <h1 className="text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
+              <h1 className="text-base sm:text-lg md:text-xl font-serif font-bold text-[#4B2E1F] mt-0.5">
                 Adjust Color Filters
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
               onClick={handleBackToBooth}
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#DE9784] bg-[#F4B8A5] hover:bg-[#EAA996] px-3.5 py-1.5 text-xs font-semibold text-[#4B2E1F] transition-colors shadow-2xs cursor-pointer"
@@ -204,44 +206,44 @@ export const AddFiltersPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 2-Column Workstation: Left Enlarged Preview, Right Wider Filter Picker Beside It */}
-        <section className="flex flex-1 flex-col gap-5 lg:flex-row items-stretch">
-          {/* LEFT: PREVIEW RESULT (Dikecilkan sedikit agar lebih seimbang) */}
-          <div className="flex flex-1 flex-col rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-3 sm:p-4 shadow-sm min-h-[460px] lg:min-h-[580px] xl:min-h-[620px] items-center justify-center relative">
+        {/* 2-Column Workstation: Eye-level Preview & Filter Picker */}
+        <section className="flex flex-1 flex-col gap-4 lg:gap-5 lg:flex-row items-stretch">
+          {/* LEFT: PREVIEW RESULT */}
+          <div className="flex flex-1 flex-col rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-3 sm:p-4 shadow-sm min-h-[260px] sm:min-h-[340px] lg:min-h-[540px] xl:min-h-[600px] items-center justify-center relative">
             {isRendering && (
               <div className="absolute inset-0 bg-[#FDFFEB]/85 backdrop-blur-xs flex flex-col items-center justify-center rounded-2xl z-20">
                 <div className="h-8 w-8 border-3 border-[#4B2E1F] border-t-transparent rounded-full animate-spin mb-2" />
                 <p className="text-xs font-semibold text-[#4B2E1F]">
-                  Applying ${activeFilter.name} filter...
+                  Applying {activeFilter.name} filter...
                 </p>
               </div>
             )}
 
             {/* Canvas Container that lets the preview expand */}
-            <div className="relative flex h-full w-full items-center justify-center p-1 sm:p-2">
+            <div className="relative flex h-full w-full items-center justify-center p-1 sm:p-2 pt-8 sm:pt-2">
               <canvas
                 ref={canvasRef}
-                className="max-h-[520px] lg:max-h-[600px] xl:max-h-[650px] h-auto w-auto max-w-full rounded-xl border border-[#B8C8DB] shadow-lg object-contain transition-all"
+                className="max-h-[280px] sm:max-h-[360px] lg:max-h-[560px] xl:max-h-[620px] h-auto w-auto max-w-full rounded-xl border border-[#B8C8DB] shadow-lg object-contain transition-all"
               />
             </div>
 
-            <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-              <span className="rounded-md bg-[#4B2E1F]/90 backdrop-blur-md px-2.5 py-1 text-xs font-semibold text-[#FDFFEB] shadow-xs">
-                Live Preview Strip
+            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex items-center gap-1.5 sm:gap-2">
+              <span className="rounded-md bg-[#4B2E1F]/90 backdrop-blur-md px-2 py-0.5 sm:px-2.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-[#FDFFEB] shadow-xs">
+                Live Preview
               </span>
-              <span className="rounded-md bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] px-2.5 py-1 text-[11px] font-semibold flex items-center gap-1 shadow-xs">
+              <span className="rounded-md bg-[#FDFFEB] text-[#4B2E1F] border border-[#DEE6BD] px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold flex items-center gap-1 shadow-xs">
                 <Sparkles className="h-3 w-3 text-[#F4B8A5]" />
                 {activeFilter.label}
               </span>
             </div>
           </div>
 
-          {/* RIGHT: FILTER SELECTION PALETTE (Lebih lebar ke samping) */}
-          <div className="w-full lg:w-[480px] xl:w-[540px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-4 sm:p-5 shadow-sm">
+          {/* RIGHT: FILTER SELECTION PALETTE */}
+          <div className="w-full lg:w-[440px] xl:w-[520px] shrink-0 flex flex-col justify-between rounded-2xl border border-[#B8C8DB] bg-[#D2DDEA] p-3.5 sm:p-5 shadow-sm">
             <div className="flex flex-col flex-1">
-              <div className="flex items-center justify-between mb-3 border-b border-[#B8C8DB] pb-2.5">
+              <div className="flex items-center justify-between mb-2.5 sm:mb-3 border-b border-[#B8C8DB] pb-2 sm:pb-2.5">
                 <div>
-                  <h2 className="text-base font-serif font-bold text-[#4B2E1F]">
+                  <h2 className="text-sm sm:text-base font-serif font-bold text-[#4B2E1F]">
                     Filter Collection
                   </h2>
                   <p className="text-[11px] text-[#4B2E1F]/70">
@@ -253,8 +255,8 @@ export const AddFiltersPage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Filter Cards Grid - 1 baris 2 filter */}
-              <div className="grid grid-cols-2 gap-3 overflow-y-auto no-scrollbar pr-1 flex-1 max-h-[480px] lg:max-h-[540px]">
+              {/* Filter Cards Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3 overflow-y-auto no-scrollbar pr-0.5 flex-1 max-h-[250px] sm:max-h-[300px] lg:max-h-[520px]">
                 {PHOTO_FILTERS.map((filter) => {
                   const isSelected = activeFilter.id === filter.id;
                   return (
