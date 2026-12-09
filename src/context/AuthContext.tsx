@@ -17,6 +17,22 @@ interface AuthContextType {
     name: string,
     username?: string
   ) => Promise<{ success: boolean; error?: string }>;
+  lookupForgotPasswordHint: (
+    username: string
+  ) => Promise<{ success: boolean; maskedEmail?: string; error?: string }>;
+  requestPasswordReset: (
+    email: string,
+    username?: string
+  ) => Promise<{ success: boolean; message?: string; error?: string }>;
+  verifyPasswordResetOtp: (
+    email: string,
+    otp: string
+  ) => Promise<{ success: boolean; resetToken?: string; message?: string; error?: string }>;
+  resetPassword: (
+    email: string,
+    resetToken: string,
+    newPassword: string
+  ) => Promise<{ success: boolean; message?: string; error?: string }>;
   users: User[];
   updateUserStatus: (userId: string, newStatus: 'active' | 'suspended') => Promise<void> | void;
   deleteCreator: (userId: string) => Promise<void> | void;
@@ -171,6 +187,130 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  // Lookup masked email clue berdasarkan username untuk alur Forgot Password
+  const lookupForgotPasswordHint = async (
+    username: string
+  ): Promise<{ success: boolean; maskedEmail?: string; error?: string }> => {
+    try {
+      const res = await fetch('/api/auth/forgot-password/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        return {
+          success: false,
+          error: data.error || 'Username not found.',
+        };
+      }
+
+      return { success: true, maskedEmail: data.maskedEmail };
+    } catch (err) {
+      console.error('[AuthContext] lookupForgotPasswordHint error:', err);
+      return {
+        success: false,
+        error: 'An error occurred while looking up your account.',
+      };
+    }
+  };
+
+  // Request OTP reset password terhubung ke backend /api/auth/forgot-password
+  const requestPasswordReset = async (
+    email: string,
+    username?: string
+  ): Promise<{ success: boolean; message?: string; error?: string }> => {
+    try {
+      const res = await fetch('/api/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, ...(username ? { username } : {}) }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        return {
+          success: false,
+          error: data.error || 'Failed to send OTP code.',
+        };
+      }
+
+      return { success: true, message: data.message };
+    } catch (err) {
+      console.error('[AuthContext] requestPasswordReset error:', err);
+      return {
+        success: false,
+        error: 'An error occurred while requesting password reset.',
+      };
+    }
+  };
+
+  // Verifikasi kode OTP 6 digit via /api/auth/verify-otp sebelum ubah password
+  const verifyPasswordResetOtp = async (
+    email: string,
+    otp: string
+  ): Promise<{ success: boolean; resetToken?: string; message?: string; error?: string }> => {
+    try {
+      const res = await fetch('/api/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, otp }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success || !data.resetToken) {
+        return {
+          success: false,
+          error: data.error || 'The OTP code is wrong. Please try again.',
+        };
+      }
+
+      return { success: true, resetToken: data.resetToken, message: data.message };
+    } catch (err) {
+      console.error('[AuthContext] verifyPasswordResetOtp error:', err);
+      return {
+        success: false,
+        error: 'An error occurred while verifying the OTP code.',
+      };
+    }
+  };
+
+  // Reset password via /api/auth/reset-password menggunakan resetToken terverifikasi
+  const resetPassword = async (
+    email: string,
+    resetToken: string,
+    newPassword: string
+  ): Promise<{ success: boolean; message?: string; error?: string }> => {
+    try {
+      const res = await fetch('/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, resetToken, newPassword }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        return {
+          success: false,
+          error: data.error || 'Failed to reset password.',
+        };
+      }
+
+      return { success: true, message: data.message };
+    } catch (err) {
+      console.error('[AuthContext] resetPassword error:', err);
+      return {
+        success: false,
+        error: 'An error occurred while resetting password.',
+      };
+    }
+  };
+
   // Helper untuk manajemen creator di dashboard admin terhubung ke backend DB
   const updateUserStatus = async (userId: string, newStatus: 'active' | 'suspended') => {
     try {
@@ -213,6 +353,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         logout,
         register,
+        lookupForgotPasswordHint,
+        requestPasswordReset,
+        verifyPasswordResetOtp,
+        resetPassword,
         users,
         updateUserStatus,
         deleteCreator,
