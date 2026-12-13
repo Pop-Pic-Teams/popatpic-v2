@@ -404,7 +404,7 @@ export const BrowseFramesPage: React.FC = () => {
         </div>
       </div>
 
-      {/* PINTEREST MASONRY GRID FEED */}
+      {/* FRAME GRID FEED */}
       <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         {filteredFrames.length === 0 ? (
           <div className="rounded-xl border border-dashed border-[#4B2E1F]/20 bg-[#FDFFEB] p-8 sm:p-12 text-center max-w-lg mx-auto my-8 sm:my-12 shadow-xs">
@@ -423,7 +423,7 @@ export const BrowseFramesPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="columns-2 sm:columns-3 lg:columns-4 gap-3 sm:gap-4 lg:gap-5 space-y-3 sm:space-y-4 lg:space-y-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {filteredFrames.map((frame, index) => {
               const frameTags = frame.tags && frame.tags.length > 0 ? frame.tags : [frame.category];
               const tagColors = [
@@ -436,7 +436,7 @@ export const BrowseFramesPage: React.FC = () => {
                 <div
                   key={frame.id}
                   onClick={() => setInspectingFrame(frame)}
-                  className="group relative break-inside-avoid rounded-xl border border-[#3D2418] bg-[#4B2E1F] overflow-hidden shadow-xs hover:border-[#2C1B12] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between text-left"
+                  className="group relative rounded-xl border border-[#3D2418] bg-[#4B2E1F] overflow-hidden shadow-xs hover:border-[#2C1B12] hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col justify-between text-left"
                 >
                   {/* Clean Frame Artwork Container */}
                   <div className="relative bg-[#FDFFEB] overflow-hidden flex items-center justify-center p-2 sm:p-3">

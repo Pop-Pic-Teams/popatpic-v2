@@ -42,7 +42,10 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FDFFEB] text-[#4B2E1F] font-sans scroll-smooth pt-14 sm:pt-16">
       {/* HERO SECTION - GUEST ONLY */}
-      <main id="home" className="mx-auto max-w-6xl px-4 sm:px-6 pt-5 sm:pt-8 lg:pt-12 pb-10 sm:pb-16">
+      <main
+        id="home"
+        className="mx-auto min-h-[calc(100vh-3.5rem)] max-w-6xl px-4 sm:min-h-[calc(100vh-4rem)] sm:px-6 pt-5 sm:pt-8 lg:pt-12 pb-10 sm:pb-16"
+      >
         <section className="flex flex-col-reverse items-center gap-6 sm:gap-8 lg:flex-row lg:justify-between lg:gap-10">
           {/* Left Text (Below card deck on mobile/tablet, Left on desktop) */}
           <div className="flex-1 text-center lg:text-left z-20 w-full">

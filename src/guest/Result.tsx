@@ -172,7 +172,7 @@ export const ResultPage: React.FC = () => {
   }, [renderComposition]);
 
   // Handle Download Photo (SRS F-G018)
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!downloadUrl) return;
 
     try {
@@ -188,6 +188,36 @@ export const ResultPage: React.FC = () => {
     }
 
     const filename = `PopAtPic_${frameName.replace(/\s+/g, '_')}_${Date.now()}.png`;
+    const isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      try {
+        const response = await fetch(downloadUrl);
+        const blob = await response.blob();
+        const file = new File([blob], filename, { type: 'image/png' });
+        const shareData = { files: [file], title: 'Pop@Pic! Photo Strip' };
+
+        if (
+          navigator.share &&
+          navigator.canShare &&
+          navigator.canShare(shareData)
+        ) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+        console.warn('Unable to share photo on iOS, opening image fallback:', error);
+      }
+
+      window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     const link = document.createElement('a');
     link.href = downloadUrl;
     link.download = filename;

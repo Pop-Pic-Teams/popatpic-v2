@@ -59,3 +59,8 @@ h1, h2, h3, .font-display, .font-serif {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.touch-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}

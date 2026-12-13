@@ -248,14 +248,15 @@ export const AddFiltersPage: React.FC = () => {
               </div>
 
               {/* Filter Cards Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3 overflow-y-auto no-scrollbar pr-0.5 flex-1 max-h-[250px] sm:max-h-[300px] lg:max-h-[520px]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 sm:gap-3 overflow-y-auto no-scrollbar touch-scroll pr-0.5 flex-1 max-h-[250px] sm:max-h-[300px] lg:max-h-[520px]">
                 {PHOTO_FILTERS.map((filter) => {
                   const isSelected = activeFilter.id === filter.id;
                   return (
                     <button
                       key={filter.id}
+                      type="button"
                       onClick={() => setActiveFilter(filter)}
-                      className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
+                      className={`touch-manipulation select-none text-left p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-1.5 active:scale-[0.98] ${
                         isSelected
                           ? 'bg-[#4B2E1F] text-[#FDFFEB] border-[#4B2E1F] shadow-xs ring-2 ring-[#4B2E1F]/30'
                           : 'bg-[#FDFFEB] text-[#4B2E1F] border-[#DEE6BD] hover:border-[#4B2E1F]/40 hover:bg-white shadow-2xs'
