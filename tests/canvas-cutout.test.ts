@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { punchOpaqueSlotCutouts } from '../src/utils/canvas';
+import {
+  applyFilterToImageData,
+  punchOpaqueSlotCutouts,
+} from '../src/utils/canvas';
 
 describe('punchOpaqueSlotCutouts', () => {
   it('membuat slot opaque berwarna solid (seperti frame Everyone is a Star) menjadi transparan tanpa merusak border/stiker', () => {
@@ -47,6 +50,29 @@ describe('punchOpaqueSlotCutouts', () => {
     expect(data[(1 * w + 1) * 4 + 3]).toBe(255);
     // Stiker merah di pojok slot tetap opaque di atas foto
     expect(data[(7 * w + 30) * 4 + 3]).toBe(255);
+  });
+
+  describe('applyFilterToImageData', () => {
+    it('mengubah pixel menjadi grayscale untuk fallback browser HP', () => {
+      const data = new Uint8ClampedArray([100, 50, 25, 255]);
+
+      applyFilterToImageData(data, 'grayscale(1)');
+
+      expect(data[0]).toBe(data[1]);
+      expect(data[1]).toBe(data[2]);
+      expect(data[3]).toBe(255);
+    });
+
+    it('menerapkan brightness dan mempertahankan alpha', () => {
+      const data = new Uint8ClampedArray([50, 100, 150, 200]);
+
+      applyFilterToImageData(data, 'brightness(2)');
+
+      expect(data[0]).toBe(100);
+      expect(data[1]).toBe(200);
+      expect(data[2]).toBe(255);
+      expect(data[3]).toBe(200);
+    });
   });
 
   it('tidak memodifikasi frame yang sudah memiliki cutout transparan', () => {

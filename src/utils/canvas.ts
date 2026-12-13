@@ -139,7 +139,8 @@ function drawPhotoInSlot(
   photoImg: HTMLImageElement,
   rect: ScaledSlotRect,
   margin: number,
-  filterString: string
+  filterString: string,
+  supportsCanvasFilter: boolean
 ) {
   const imgRatio = photoImg.width / photoImg.height;
   const slotRatio = rect.w / rect.h;
@@ -157,8 +158,38 @@ function drawPhotoInSlot(
     sy = (photoImg.height - sh) / 2;
   }
 
+  if (filterString !== 'none' && !supportsCanvasFilter) {
+    const filterCanvas = document.createElement('canvas');
+    const width = Math.max(1, Math.round(rect.w + margin * 2));
+    const height = Math.max(1, Math.round(rect.h + margin * 2));
+    filterCanvas.width = width;
+    filterCanvas.height = height;
+
+    const filterCtx = filterCanvas.getContext('2d', { willReadFrequently: true });
+    if (!filterCtx) return;
+
+    filterCtx.drawImage(
+      photoImg,
+      sx,
+      sy,
+      sw,
+      sh,
+      0,
+      0,
+      width,
+      height
+    );
+
+    const imageData = filterCtx.getImageData(0, 0, width, height);
+    applyFilterToImageData(imageData.data, filterString);
+    filterCtx.putImageData(imageData, 0, 0);
+
+    ctx.drawImage(filterCanvas, rect.x - margin, rect.y - margin);
+    return;
+  }
+
   ctx.save();
-  if (filterString !== 'none') {
+  if (filterString !== 'none' && supportsCanvasFilter) {
     ctx.filter = filterString;
   }
   ctx.drawImage(
@@ -173,6 +204,110 @@ function drawPhotoInSlot(
     rect.h + margin * 2
   );
   ctx.restore();
+}
+
+function parseFilterAmount(value: string): number {
+  const trimmed = value.trim();
+  if (trimmed.endsWith('%')) {
+    return Number.parseFloat(trimmed) / 100;
+  }
+  if (trimmed.endsWith('deg')) {
+    return (Number.parseFloat(trimmed) * Math.PI) / 180;
+  }
+  if (trimmed.endsWith('rad')) {
+    return Number.parseFloat(trimmed);
+  }
+  if (trimmed.endsWith('turn')) {
+    return Number.parseFloat(trimmed) * Math.PI * 2;
+  }
+  return Number.parseFloat(trimmed);
+}
+
+export function applyFilterToImageData(
+  data: Uint8ClampedArray,
+  filterString: string
+): void {
+  const filterFunctions = Array.from(
+    filterString.matchAll(/([a-z-]+)\(([^)]+)\)/gi)
+  );
+
+  for (const [, name, rawValue] of filterFunctions) {
+    const value = parseFilterAmount(rawValue);
+    if (!Number.isFinite(value)) continue;
+
+    switch (name.toLowerCase()) {
+      case 'grayscale':
+      case 'sepia': {
+        const amount = Math.max(0, Math.min(1, value));
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          if (name.toLowerCase() === 'grayscale') {
+            const gray = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            data[i] = r + (gray - r) * amount;
+            data[i + 1] = g + (gray - g) * amount;
+            data[i + 2] = b + (gray - b) * amount;
+          } else {
+            data[i] = r + (0.393 * r + 0.769 * g + 0.189 * b - r) * amount;
+            data[i + 1] =
+              g + (0.349 * r + 0.686 * g + 0.168 * b - g) * amount;
+            data[i + 2] =
+              b + (0.272 * r + 0.534 * g + 0.131 * b - b) * amount;
+          }
+        }
+        break;
+      }
+      case 'brightness':
+        for (let i = 0; i < data.length; i += 4) {
+          data[i] *= value;
+          data[i + 1] *= value;
+          data[i + 2] *= value;
+        }
+        break;
+      case 'contrast':
+        for (let i = 0; i < data.length; i += 4) {
+          data[i] = (data[i] - 127.5) * value + 127.5;
+          data[i + 1] = (data[i + 1] - 127.5) * value + 127.5;
+          data[i + 2] = (data[i + 2] - 127.5) * value + 127.5;
+        }
+        break;
+      case 'saturate': {
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const gray = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          data[i] = gray + (r - gray) * value;
+          data[i + 1] = gray + (g - gray) * value;
+          data[i + 2] = gray + (b - gray) * value;
+        }
+        break;
+      }
+      case 'hue-rotate': {
+        const cos = Math.cos(value);
+        const sin = Math.sin(value);
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          data[i] =
+            (0.213 + cos * 0.787 - sin * 0.213) * r +
+            (0.715 - cos * 0.715 - sin * 0.715) * g +
+            (0.072 - cos * 0.072 + sin * 0.928) * b;
+          data[i + 1] =
+            (0.213 - cos * 0.213 + sin * 0.143) * r +
+            (0.715 + cos * 0.285 + sin * 0.14) * g +
+            (0.072 - cos * 0.072 - sin * 0.283) * b;
+          data[i + 2] =
+            (0.213 - cos * 0.213 - sin * 0.787) * r +
+            (0.715 - cos * 0.715 + sin * 0.715) * g +
+            (0.072 + cos * 0.928 + sin * 0.072) * b;
+        }
+        break;
+      }
+    }
+  }
 }
 
 /**
@@ -195,6 +330,8 @@ export async function composePhotoboothImage(
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
+  const supportsCanvasFilter =
+    'filter' in ctx && typeof ctx.filter === 'string';
 
   canvas.width = loadedFrame.width;
   canvas.height = loadedFrame.height;
@@ -220,7 +357,14 @@ export async function composePhotoboothImage(
   loadedPhotos.forEach((photoImg, index) => {
     const rect = scaledSlots[index];
     if (photoImg && rect) {
-      drawPhotoInSlot(ctx, photoImg, rect, margin, filterString);
+      drawPhotoInSlot(
+        ctx,
+        photoImg,
+        rect,
+        margin,
+        filterString,
+        supportsCanvasFilter
+      );
     }
   });
 
@@ -263,7 +407,14 @@ export async function composePhotoboothImage(
     const photoImg = loadedPhotos[index];
     const rect = scaledSlots[index];
     if (photoImg && rect) {
-      drawPhotoInSlot(ctx, photoImg, rect, 0, filterString);
+      drawPhotoInSlot(
+        ctx,
+        photoImg,
+        rect,
+        0,
+        filterString,
+        supportsCanvasFilter
+      );
     }
   });
 
